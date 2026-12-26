@@ -1,0 +1,3261 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Stok Kartı & Düşüm</title>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=lcSDcdg4-Azis9pCOsnlr5zPSN2P_i_j6CFtCYwglCbCVkcTy4nT7I6NVlrMvrNRpXcyHVKMfkG3blviBMpktsGkoksz8HKHmyJMLvgoj6bhCT4I3j4RYgnOcw4y6J1ba4QibTsZtHg4Jboeq4ZXVXDMS2duA_WrZ8H3OkO4Uihiqp1DfJ2tXvgt-PxgUmLHX6VpUNxZkZhG6XcEuUseRyNNzMOaTCpiaemQNGA1KzoKQkXVbTl6NdheZ5tfJGxjpK3gGL0AMnMsrGmY6tWwxdEg-rckKTCNlN-J57Qyu6ho7EQgkW2nYEer5n8ON8mHHYsOIpfPqVJnW5ZRRz0XJQ" charset="UTF-8"></script><style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--primary);
+      line-height: 1.4;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-box input[type="text"] {
+      width: 100%;
+      padding: 10px 36px 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .search-box input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .search-clear.visible {
+      display: flex;
+    }
+    .search-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      min-height: 16px;
+    }
+    .topbar select {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .project-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .project-box label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .project-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+    .img-wrap {
+      width: 100%;
+      background: #f8fafc;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: contain;
+      display: block;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 10px;
+      background: #eff6ff;
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .stok-ad {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 8px 0 16px;
+      color: var(--primary);
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+    }
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--primary);
+    }
+    button {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      margin-top: 10px;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      margin-top: 8px;
+      font-size: 13px;
+      padding: 9px;
+    }
+    .msg {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+    .msg.ok {
+      background: #dcfce7;
+      color: #166534;
+      display: block;
+    }
+    .log-section {
+      margin-top: 16px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .log-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .count-pill {
+      background: #f1f5f9;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      font-size: 14px;
+      line-height: 1;
+    }
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .del-btn {
+      width: auto;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 12px 0;
+    }
+  
+    .sprite-parca {
+      display: inline-block;
+      width: 68px;
+      height: 37px;
+      background-image: url("css_sprites_v2.jpg");
+      background-size: 1024px 928px;
+      background-repeat: no-repeat;
+      transform: scale(2.4);
+      transform-origin: center center;
+    }
+    .img-wrap {
+      overflow: hidden;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="project-box">
+      <label for="projeKodu">Proje Kodu</label>
+      <input type="text" id="projeKodu" placeholder="Örn: PRJ-2026-01" oninput="projeKoduDegisti()" />
+      <div class="project-hint">CSV dosya adı: <b id="csvOnizleme">netsis_stok_dusum_PROJE_KODU_...csv</b></div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="stokAra" placeholder="Stok kodu veya parça adı ara..." oninput="stokAraDegisti()" autocomplete="off" />
+      <button type="button" class="search-clear" id="stokAraTemizle" onclick="aramaTemizle()" title="Aramayı temizle">×</button>
+      <div class="search-meta" id="stokAraBilgi"></div>
+    </div>
+
+    <div class="topbar">
+      <select id="stokSec" onchange="kodSecildi(this.value)">
+        <option value="">— Stok Seçin (Test) —</option>
+      </select>
+    </div>
+
+    <div class="card" id="kart"></div>
+
+    <div class="log-section">
+      <div class="log-title">
+        <span>Bekleyen Düşüm Listesi (Netsis)</span>
+        <span class="count-pill" id="kayitSayisi">0 kayıt</span>
+      </div>
+      <div id="tabloAlani"></div>
+      <button class="btn-success" onclick="csvIndir()">Netsis İçin CSV İndir</button>
+      <button class="btn-outline" onclick="listeyiTemizle()">Listeyi Temizle</button>
+    </div>
+  </div>
+
+  <script>
+    const STOK_VERISI = {
+  "MOT01-ZET-063-0.37KW-5DD": {
+    "ad": "ZET 63 GOVDE - ELK 0.37KW 5 RPM",
+    "sprite": "-0px -0px",
+    "row": 0,
+    "col": 0,
+    "spriteId": "parca_00_00"
+  },
+  "MOT01-FINEX-063-0.18KW-5DD": {
+    "ad": "FINEX 63 GOVDE - 0.18KW 5 RPM",
+    "sprite": "-68px -0px",
+    "row": 0,
+    "col": 1,
+    "spriteId": "parca_00_01"
+  },
+  "MEN01-40X40-02": {
+    "ad": "MENTESE 40X40 SIYAH",
+    "sprite": "-137px -0px",
+    "row": 0,
+    "col": 2,
+    "spriteId": "parca_00_02"
+  },
+  "MAS01-G1-1.4-C48-L48": {
+    "ad": "DIN 2986  1''1/4  48MM CAP 48MM BOY SIYAH MANSON",
+    "sprite": "-273px -0px",
+    "row": 0,
+    "col": 4,
+    "spriteId": "parca_00_04"
+  },
+  "SOM02-M12-01": {
+    "ad": "SOMUN DIN 934 M12 AKB",
+    "sprite": "-341px -0px",
+    "row": 0,
+    "col": 5,
+    "spriteId": "parca_00_05"
+  },
+  "SOM02-M8-01": {
+    "ad": "DIN 934 M8 AKB SOMUN",
+    "sprite": "-410px -0px",
+    "row": 0,
+    "col": 6,
+    "spriteId": "parca_00_06"
+  },
+  "CIV03-M6X12-01": {
+    "ad": "CIVATA DIN 912 M6X12 IMBUS TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-478px -0px",
+    "row": 0,
+    "col": 7,
+    "spriteId": "parca_00_07"
+  },
+  "GOS01-MINTOR-PLT1-115X76": {
+    "ad": "MINTOR PLT1 115X76 HIDROLIK SEVIYE GOSTERGESI",
+    "sprite": "-546px -0px",
+    "row": 0,
+    "col": 8,
+    "spriteId": "parca_00_08"
+  },
+  "CIV05-M6X12-02": {
+    "ad": "CIVATA ISO 7380-2 M6X12 BOMBE BASLI FLANSLI IMBUS 10.9 KALITE SIYAH",
+    "sprite": "-614px -0px",
+    "row": 0,
+    "col": 9,
+    "spriteId": "parca_00_09"
+  },
+  "CIV03-M8X20-01": {
+    "ad": "CIVATA DIN 912 M8X20 IMBUS TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-683px -0px",
+    "row": 0,
+    "col": 10,
+    "spriteId": "parca_00_10"
+  },
+  "MEN01-50X50K-02": {
+    "ad": "MENTESE 50X50 SIYAH PARCA",
+    "sprite": "-751px -0px",
+    "row": 0,
+    "col": 11,
+    "spriteId": "parca_00_11"
+  },
+  "CIV03-M10X50-01": {
+    "ad": "CIVATA DIN 912 M10X50 IMBUS TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-819px -0px",
+    "row": 0,
+    "col": 12,
+    "spriteId": "parca_00_12"
+  },
+  "POM01-YAGLAMA OTO.": {
+    "ad": "YAGLAMA UNITESI OTOMATIK",
+    "sprite": "-887px -0px",
+    "row": 0,
+    "col": 13,
+    "spriteId": "parca_00_13"
+  },
+  "SEN01-SICK-GTB20M-QLRC1160ZZZ": {
+    "ad": "SENSOR SICK KUBIK SENSOR GTB20M-QLRC1160ZZZ",
+    "sprite": "-956px -0px",
+    "row": 0,
+    "col": 14,
+    "spriteId": "parca_00_14"
+  },
+  "MOT01-FINEX-SDA-063-0.25KW-9DD": {
+    "ad": "REDUKTOR FINEX SDA63 GOVDE 0.25 KW 9DD",
+    "sprite": "-0px -37px",
+    "row": 1,
+    "col": 0,
+    "spriteId": "parca_01_00"
+  },
+  "YUKBAS-DOKUM-FH100-D137": {
+    "ad": "YUKSEK BASINC DOKUM FILTRE FH100-D137",
+    "sprite": "-68px -37px",
+    "row": 1,
+    "col": 1,
+    "spriteId": "parca_01_01"
+  },
+  "MEN01-80X150-01": {
+    "ad": "MENTESE YAPRAK CIVATALI SIYAH 80X150 MESAN MARKA",
+    "sprite": "-137px -37px",
+    "row": 1,
+    "col": 2,
+    "spriteId": "parca_01_02"
+  },
+  "NOZ-FILT-10''x500Mcr": {
+    "ad": "FILTRE ELEMANI Ø40x250 (FILTREC XD250G25A)",
+    "sprite": "-205px -37px",
+    "row": 1,
+    "col": 3,
+    "spriteId": "parca_01_03"
+  },
+  "POM01-MIKSAN-BP35": {
+    "ad": "MIKSAN POMPA BP35",
+    "sprite": "-273px -37px",
+    "row": 1,
+    "col": 4,
+    "spriteId": "parca_01_04"
+  },
+  "KULP01-100X35-01": {
+    "ad": "KULP KROM MESAN MARKA 584.6.1.44.100",
+    "sprite": "-341px -37px",
+    "row": 1,
+    "col": 5,
+    "spriteId": "parca_01_05"
+  },
+  "POM_EP_150-350": {
+    "ad": "MIKSAN EP150-350",
+    "sprite": "-410px -37px",
+    "row": 1,
+    "col": 6,
+    "spriteId": "parca_01_06"
+  },
+  "CIV03-M8X50-02": {
+    "ad": "DIN 912 M8X50 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-478px -37px",
+    "row": 1,
+    "col": 7,
+    "spriteId": "parca_01_07"
+  },
+  "RED_SDR40-71B14": {
+    "ad": "GOVDE REDUKTOR SDR40-71B14",
+    "sprite": "-546px -37px",
+    "row": 1,
+    "col": 8,
+    "spriteId": "parca_01_08"
+  },
+  "YUKBAS-ALUMINYUM-Ø130X360": {
+    "ad": "YUKSEK BASINC ALUMINYUM FILTRE Ø130X360",
+    "sprite": "-614px -37px",
+    "row": 1,
+    "col": 9,
+    "spriteId": "parca_01_09"
+  },
+  "RED_XEL071XXX-PD-A0-000": {
+    "ad": "MOTOR REDUKTOR SDR40-71B14",
+    "sprite": "-683px -37px",
+    "row": 1,
+    "col": 10,
+    "spriteId": "parca_01_10"
+  },
+  "MOT01-FINEX-RED_SDR40-0,18KW-9DD": {
+    "ad": "FINEX SDR 40 GOVDE - 0.18KW 9 RPM",
+    "sprite": "-751px -37px",
+    "row": 1,
+    "col": 11,
+    "spriteId": "parca_01_11"
+  },
+  "DIR03-G3.4-02": {
+    "ad": "RAKOR TERS DIRSEK KUYRUKLU ERKEK DISI G3/4",
+    "sprite": "-819px -37px",
+    "row": 1,
+    "col": 12,
+    "spriteId": "parca_01_12"
+  },
+  "DIR03-G1.4": {
+    "ad": "DIRSEK DOKUM KUYRUKLU G1.4 ERKEK DISI CIKIS KAFA SIKMALI",
+    "sprite": "-887px -37px",
+    "row": 1,
+    "col": 13,
+    "spriteId": "parca_01_13"
+  },
+  "DIR02-G3.4": {
+    "ad": "DIRSEK DOKUM KUYRUKLU G3.4 ERKEK DISI CIKIS",
+    "sprite": "-956px -37px",
+    "row": 1,
+    "col": 14,
+    "spriteId": "parca_01_14"
+  },
+  "KAM01-14x9x63": {
+    "ad": "DIN 6885 KAMA 14x9x63MM",
+    "sprite": "-0px -74px",
+    "row": 2,
+    "col": 0,
+    "spriteId": "parca_02_00"
+  },
+  "KAM01-10x8x40": {
+    "ad": "DIN 6885 KAMA 10x8x40MM",
+    "sprite": "-68px -74px",
+    "row": 2,
+    "col": 1,
+    "spriteId": "parca_02_01"
+  },
+  "KAM01-8x7x40": {
+    "ad": "DIN 6885 KAMA 8x7x40MM",
+    "sprite": "-137px -74px",
+    "row": 2,
+    "col": 2,
+    "spriteId": "parca_02_02"
+  },
+  "KAM01-8x7x45": {
+    "ad": "KAMA DIN 6885 8x7x45MM",
+    "sprite": "-205px -74px",
+    "row": 2,
+    "col": 3,
+    "spriteId": "parca_02_03"
+  },
+  "KAM01-8x7x70": {
+    "ad": "KAMA DIN 6885 8x7x70MM",
+    "sprite": "-273px -74px",
+    "row": 2,
+    "col": 4,
+    "spriteId": "parca_02_04"
+  },
+  "HCEKV01-G2XG2": {
+    "ad": "CEKVALF G2\"",
+    "sprite": "-341px -74px",
+    "row": 2,
+    "col": 5,
+    "spriteId": "parca_02_05"
+  },
+  "HCEKV01-G1.2XG1.2": {
+    "ad": "CEKVALF PIRINC G1/2\" DISI",
+    "sprite": "-410px -74px",
+    "row": 2,
+    "col": 6,
+    "spriteId": "parca_02_06"
+  },
+  "POM_HCA04": {
+    "ad": "MIKSAN HCA04",
+    "sprite": "-478px -74px",
+    "row": 2,
+    "col": 7,
+    "spriteId": "parca_02_07"
+  },
+  "HTRAK02-G1.4XG1.4": {
+    "ad": "RAKOR HIDROLIK TERS D-D G1/4",
+    "sprite": "-546px -74px",
+    "row": 2,
+    "col": 8,
+    "spriteId": "parca_02_08"
+  },
+  "GOS01-MINTOR-PLT2-160X127": {
+    "ad": "MINTOR PLT2 127X160 HIDROLIK SEVIYE GOSTERGESI",
+    "sprite": "-614px -74px",
+    "row": 2,
+    "col": 9,
+    "spriteId": "parca_02_09"
+  },
+  "GIJ01-M20X300-01": {
+    "ad": "M20X300 GALVANIZLI GIJON",
+    "sprite": "-683px -74px",
+    "row": 2,
+    "col": 10,
+    "spriteId": "parca_02_10"
+  },
+  "GIJ01-M20X200-01": {
+    "ad": "M20X200 GALVANIZLI GIJON",
+    "sprite": "-751px -74px",
+    "row": 2,
+    "col": 11,
+    "spriteId": "parca_02_11"
+  },
+  "GOVDE YUKBAS-ALUMINYUM-Ø130X360": {
+    "ad": "YUKSEK BASINC ALUMINYUM FILTRE Ø130X360",
+    "sprite": "-819px -74px",
+    "row": 2,
+    "col": 12,
+    "spriteId": "parca_02_12"
+  },
+  "GIJ01-M16X200-01": {
+    "ad": "M16X200 GALVANIZLI GIJON",
+    "sprite": "-887px -74px",
+    "row": 2,
+    "col": 13,
+    "spriteId": "parca_02_13"
+  },
+  "GIJ01-M16X100-01": {
+    "ad": "M16X100 GALVANIZLI GIJON",
+    "sprite": "-956px -74px",
+    "row": 2,
+    "col": 14,
+    "spriteId": "parca_02_14"
+  },
+  "GIJ01-M14X100-01": {
+    "ad": "M14X100 GALVANIZLI GIJON",
+    "sprite": "-0px -111px",
+    "row": 3,
+    "col": 0,
+    "spriteId": "parca_03_00"
+  },
+  "FLT-PRC": {
+    "ad": "ALUMINYUM FILTRE BAG.",
+    "sprite": "-68px -111px",
+    "row": 3,
+    "col": 1,
+    "spriteId": "parca_03_01"
+  },
+  "GIJ01-M12X120-01": {
+    "ad": "GIJON M12X120 GALVANIZLI",
+    "sprite": "-137px -111px",
+    "row": 3,
+    "col": 2,
+    "spriteId": "parca_03_02"
+  },
+  "KULP01-65X112-01": {
+    "ad": "MESAN MARKA 174 URUN KODLU GECME KAPAK TUTAMAGI",
+    "sprite": "-205px -111px",
+    "row": 3,
+    "col": 3,
+    "spriteId": "parca_03_03"
+  },
+  "KLE01-48-TEKLI": {
+    "ad": "KLEMENS TESISAT KELEPCE IC CAP Ø48",
+    "sprite": "-273px -111px",
+    "row": 3,
+    "col": 4,
+    "spriteId": "parca_03_04"
+  },
+  "KLE01-35-TEKLI": {
+    "ad": "KLEMENS TESISAT KELEPCE IC CAP Ø35",
+    "sprite": "-341px -111px",
+    "row": 3,
+    "col": 5,
+    "spriteId": "parca_03_05"
+  },
+  "KEL01-34X36": {
+    "ad": "34-36 W1 KYZ SAC KELEPCE GALVANIZLI",
+    "sprite": "-410px -111px",
+    "row": 3,
+    "col": 6,
+    "spriteId": "parca_03_06"
+  },
+  "KULPC01-34X36": {
+    "ad": "34-36 W1 KYZ SAC KELEPCE GALVANIZLI",
+    "sprite": "-478px -111px",
+    "row": 3,
+    "col": 7,
+    "spriteId": "parca_03_07"
+  },
+  "KULP01-584X100-01": {
+    "ad": "MESAN MARKA 584.6.1.44.100 URUN KODLU KROM KAPLI KATLANABILIR METAL KULP",
+    "sprite": "-546px -111px",
+    "row": 3,
+    "col": 8,
+    "spriteId": "parca_03_08"
+  },
+  "KEL01-245": {
+    "ad": "KELEPCE 245",
+    "sprite": "-614px -111px",
+    "row": 3,
+    "col": 9,
+    "spriteId": "parca_03_09"
+  },
+  "KULPC01-245": {
+    "ad": "KELEPCE 245",
+    "sprite": "-683px -111px",
+    "row": 3,
+    "col": 10,
+    "spriteId": "parca_03_10"
+  },
+  "KAM01-6x6x56": {
+    "ad": "KAMA DIN 6885 6x6x56MM",
+    "sprite": "-751px -111px",
+    "row": 3,
+    "col": 11,
+    "spriteId": "parca_03_11"
+  },
+  "CIV11-M4X8-01": {
+    "ad": "CIVATA M4X8 TORNAVIDA BASLI GALVANIZLI",
+    "sprite": "-819px -111px",
+    "row": 3,
+    "col": 12,
+    "spriteId": "parca_03_12"
+  },
+  "CIV07-M6X80-01": {
+    "ad": "CIVATA DIN 912 M6X80 IMBUS YARIM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-887px -111px",
+    "row": 3,
+    "col": 13,
+    "spriteId": "parca_03_13"
+  },
+  "CIV06-M8X60-02": {
+    "ad": "DIN 931 M8X60 ALTI KOSE BASLI YARIM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-956px -111px",
+    "row": 3,
+    "col": 14,
+    "spriteId": "parca_03_14"
+  },
+  "CIV06-M10X50-02": {
+    "ad": "DIN 931 M10X50 ALTI KOSE BASLI YARIM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-0px -148px",
+    "row": 4,
+    "col": 0,
+    "spriteId": "parca_04_00"
+  },
+  "POM_MTR 2-18-18": {
+    "ad": "GRUNDFOS MTR 2-18-18",
+    "sprite": "-68px -148px",
+    "row": 4,
+    "col": 1,
+    "spriteId": "parca_04_01"
+  },
+  "POM_MTS20x70x7.5kW": {
+    "ad": "POMPA GRUNDFOS MTS 20/70 x 7.5 kW",
+    "sprite": "-137px -148px",
+    "row": 4,
+    "col": 2,
+    "spriteId": "parca_04_02"
+  },
+  "MAS01-G3.4-C32-L35": {
+    "ad": "DIN 2986 3/4'' 32MM CAP 35MM BOY SIYAH MANSON",
+    "sprite": "-205px -148px",
+    "row": 4,
+    "col": 3,
+    "spriteId": "parca_04_03"
+  },
+  "MAS01-G1-C39-L42": {
+    "ad": "MANSON DIN 2986 1'' 39MM Ø42 BOY SIYAH",
+    "sprite": "-273px -148px",
+    "row": 4,
+    "col": 4,
+    "spriteId": "parca_04_04"
+  },
+  "MAS01-G2-C69-L57-03": {
+    "ad": "DIN 2986 2'' 66.3MM CAP 53MM BOY MANSON INOX",
+    "sprite": "-341px -148px",
+    "row": 4,
+    "col": 5,
+    "spriteId": "parca_04_05"
+  },
+  "MAS01-G2-C69-L57": {
+    "ad": "DIN 2986 2'' 66.3MM CAP 53MM BOY SIYAH MANSON",
+    "sprite": "-410px -148px",
+    "row": 4,
+    "col": 6,
+    "spriteId": "parca_04_06"
+  },
+  "MAS01-G1-C39-L42-03": {
+    "ad": "MANSON DIN 2986 1'' 39MM Ø42 BOY INOX",
+    "sprite": "-478px -148px",
+    "row": 4,
+    "col": 7,
+    "spriteId": "parca_04_07"
+  },
+  "MAS01-G1.G1.2-C53-L45": {
+    "ad": "MANSON DIN 2986  1''1/2  54.7MM Ø45.4 BOY SIYAH",
+    "sprite": "-546px -148px",
+    "row": 4,
+    "col": 8,
+    "spriteId": "parca_04_08"
+  },
+  "MAS01-G3.8-C21,3-L26": {
+    "ad": "DIN 2986 3/8'' 21,3MM CAP 26MM BOY SIYAH MANSON",
+    "sprite": "-614px -148px",
+    "row": 4,
+    "col": 9,
+    "spriteId": "parca_04_09"
+  },
+  "MAS01-G1.2-C27-L33": {
+    "ad": "MANSON DIN 2986 1/2''  27MM Ø33 BOY SIYAH",
+    "sprite": "-683px -148px",
+    "row": 4,
+    "col": 10,
+    "spriteId": "parca_04_10"
+  },
+  "MEN01-50X50K-02-01": {
+    "ad": "MENTESE 50X50 SIYAH PARCA",
+    "sprite": "-751px -148px",
+    "row": 4,
+    "col": 11,
+    "spriteId": "parca_04_11"
+  },
+  "MAK-60X80-01": {
+    "ad": "MAKARA 60X80",
+    "sprite": "-819px -148px",
+    "row": 4,
+    "col": 12,
+    "spriteId": "parca_04_12"
+  },
+  "MIK01-40-20-10": {
+    "ad": "NEODYUM MIKNATIS-40MM UZUNLUK--KALINLIK 10 MM--GENISLIK 20MM",
+    "sprite": "-887px -148px",
+    "row": 4,
+    "col": 13,
+    "spriteId": "parca_04_13"
+  },
+  "MIK02-C120-K20-G40": {
+    "ad": "YUVARLAK 120MM CAP 20MM KALINLIK 40 GOBEK SIYAH MIKNATIS",
+    "sprite": "-956px -148px",
+    "row": 4,
+    "col": 14,
+    "spriteId": "parca_04_14"
+  },
+  "MIK01-264X274X3-01": {
+    "ad": "264X274X3 MM DRUM GOZETLEME MIKASI",
+    "sprite": "-0px -186px",
+    "row": 5,
+    "col": 0,
+    "spriteId": "parca_05_00"
+  },
+  "MAP01-M12-01": {
+    "ad": "MAPA M12 ERKEK GALVANIZLI",
+    "sprite": "-68px -186px",
+    "row": 5,
+    "col": 1,
+    "spriteId": "parca_05_01"
+  },
+  "MAP01-M10-01": {
+    "ad": "M10 ERKEK MAPA GALVANIZLI",
+    "sprite": "-137px -186px",
+    "row": 5,
+    "col": 2,
+    "spriteId": "parca_05_02"
+  },
+  "MAP01-M8-01": {
+    "ad": "MAPA M8 ERKEK GALVANIZLI",
+    "sprite": "-205px -186px",
+    "row": 5,
+    "col": 3,
+    "spriteId": "parca_05_03"
+  },
+  "MAP01-M14-01": {
+    "ad": "M14 ERKEK MAPA GALVANIZLI",
+    "sprite": "-273px -186px",
+    "row": 5,
+    "col": 4,
+    "spriteId": "parca_05_04"
+  },
+  "DIR05-G1.2": {
+    "ad": "DIRSEK BORU YIVSIZ G1/2",
+    "sprite": "-341px -186px",
+    "row": 5,
+    "col": 5,
+    "spriteId": "parca_05_05"
+  },
+  "DIR04-G1.2": {
+    "ad": "DIRSEK TEE G1.2 DISI CIKIS",
+    "sprite": "-410px -186px",
+    "row": 5,
+    "col": 6,
+    "spriteId": "parca_05_06"
+  },
+  "DIR04-G1.1-4": {
+    "ad": "TEE DIRSEK G1 1.4 DISI-DISI-DISI",
+    "sprite": "-478px -186px",
+    "row": 5,
+    "col": 7,
+    "spriteId": "parca_05_07"
+  },
+  "DIR04-G1": {
+    "ad": "TEE DIRSEK G1 DISI-DISI-DISI",
+    "sprite": "-546px -186px",
+    "row": 5,
+    "col": 8,
+    "spriteId": "parca_05_08"
+  },
+  "DIR05-G2": {
+    "ad": "BORU DIRSEK YIVSIZ G2",
+    "sprite": "-614px -186px",
+    "row": 5,
+    "col": 9,
+    "spriteId": "parca_05_09"
+  },
+  "DIR04-G3.4 D-D-D": {
+    "ad": "DIRSEK TEE G3.4 DISI-DISI-DISI",
+    "sprite": "-683px -186px",
+    "row": 5,
+    "col": 10,
+    "spriteId": "parca_05_10"
+  },
+  "DIR03-M22-01": {
+    "ad": "RAKOR DIRSEK 90 PERDE GECIS E-E M22",
+    "sprite": "-751px -186px",
+    "row": 5,
+    "col": 11,
+    "spriteId": "parca_05_11"
+  },
+  "DIS01-16B1-11Z": {
+    "ad": "ZINCIR DISLI 16B1 11 DIS",
+    "sprite": "-819px -186px",
+    "row": 5,
+    "col": 12,
+    "spriteId": "parca_05_12"
+  },
+  "DIS01-20B1-13Z": {
+    "ad": "ZINCIR DISLI 20B1 13 DIS",
+    "sprite": "-887px -186px",
+    "row": 5,
+    "col": 13,
+    "spriteId": "parca_05_13"
+  },
+  "DIS01-20B1-9Z": {
+    "ad": "ZINCIR DISLI 20B1 9 DIS",
+    "sprite": "-956px -186px",
+    "row": 5,
+    "col": 14,
+    "spriteId": "parca_05_14"
+  },
+  "ETI01-ERASKON BILGI METAL ETIKET": {
+    "ad": "LAZER ETIKET",
+    "sprite": "-0px -223px",
+    "row": 6,
+    "col": 0,
+    "spriteId": "parca_06_00"
+  },
+  "EMG01-EMAS-68X72": {
+    "ad": "EMAS 68X72 ACIL STOP BUTONU",
+    "sprite": "-68px -223px",
+    "row": 6,
+    "col": 1,
+    "spriteId": "parca_06_01"
+  },
+  "DIS01-20B1-13Z-Ø40": {
+    "ad": "ZINCIR DISLI 20B1 13 DIS -Ø40",
+    "sprite": "-137px -223px",
+    "row": 6,
+    "col": 2,
+    "spriteId": "parca_06_02"
+  },
+  "DIS01-20B1-13Z-Ø35": {
+    "ad": "DIS01-20B1-13Z-Ø35",
+    "sprite": "-205px -223px",
+    "row": 6,
+    "col": 3,
+    "spriteId": "parca_06_03"
+  },
+  "HIDDIR02-G1-1.4XG3.4": {
+    "ad": "HIDROLIK REDUKSIYON G1 1/4\"XG3/4\" ERKEK-DISI",
+    "sprite": "-273px -223px",
+    "row": 6,
+    "col": 4,
+    "spriteId": "parca_06_04"
+  },
+  "RAKS02-G1-1.4XG3.4": {
+    "ad": "HIDROLIK REDUKSIYON G1 1/4\"XG3/4\" ERKEK-DISI",
+    "sprite": "-341px -223px",
+    "row": 6,
+    "col": 5,
+    "spriteId": "parca_06_05"
+  },
+  "HIDDIR02-G1-1.2XG3.4": {
+    "ad": "HIDROLIK REDUKSIYON G1 1/2\"XG3/4\" ERKEK-DISI",
+    "sprite": "-410px -223px",
+    "row": 6,
+    "col": 6,
+    "spriteId": "parca_06_06"
+  },
+  "RAKS02-G1-1.2XG3.4": {
+    "ad": "HIDROLIK REDUKSIYON G1 1/2\"XG3/4\" ERKEK-DISI",
+    "sprite": "-478px -223px",
+    "row": 6,
+    "col": 7,
+    "spriteId": "parca_06_07"
+  },
+  "HIDDIR01-G2XG1.4": {
+    "ad": "REDUKSIYON PATENT G2\"XG1-1.4\"",
+    "sprite": "-546px -223px",
+    "row": 6,
+    "col": 8,
+    "spriteId": "parca_06_08"
+  },
+  "RAKS01-G2XG1.4": {
+    "ad": "REDUKSIYON PATENT G2\"XG1-1.4\"",
+    "sprite": "-614px -223px",
+    "row": 6,
+    "col": 9,
+    "spriteId": "parca_06_09"
+  },
+  "RAK01-G3.4XG1.4": {
+    "ad": "RAKOR HIDROLIK G3.4XG1.4",
+    "sprite": "-683px -223px",
+    "row": 6,
+    "col": 10,
+    "spriteId": "parca_06_10"
+  },
+  "RAK01-G3.4XG1.2": {
+    "ad": "RAKOR HIDROLIK G3.4XG1.2",
+    "sprite": "-751px -223px",
+    "row": 6,
+    "col": 11,
+    "spriteId": "parca_06_11"
+  },
+  "RAK01-G3.4XM22": {
+    "ad": "RAKOR HIDROLIK G3/4XM22",
+    "sprite": "-819px -223px",
+    "row": 6,
+    "col": 12,
+    "spriteId": "parca_06_12"
+  },
+  "RAK01-G1.2XM22": {
+    "ad": "RAKOR HIDROLIK G1/2XM22",
+    "sprite": "-887px -223px",
+    "row": 6,
+    "col": 13,
+    "spriteId": "parca_06_13"
+  },
+  "RAK01-G1.2XG1.4": {
+    "ad": "RAKOR HIDROLIK G1.2XG1.4",
+    "sprite": "-956px -223px",
+    "row": 6,
+    "col": 14,
+    "spriteId": "parca_06_14"
+  },
+  "HCEKV01-G3.4XG3.4 KROM": {
+    "ad": "CEKVALF KROM G3/4\"",
+    "sprite": "-0px -260px",
+    "row": 7,
+    "col": 0,
+    "spriteId": "parca_07_00"
+  },
+  "HCEKV01-G3.4XG3.4": {
+    "ad": "CEKVALF PIRINC G3/4\" DISI",
+    "sprite": "-68px -260px",
+    "row": 7,
+    "col": 1,
+    "spriteId": "parca_07_01"
+  },
+  "HMAN01-G3.4": {
+    "ad": "MANSON DIN 2999 G3.4 ORANTILI",
+    "sprite": "-137px -260px",
+    "row": 7,
+    "col": 2,
+    "spriteId": "parca_07_02"
+  },
+  "VAN01-G3.4XG3.4-DN20": {
+    "ad": "VANA KURESEL TS 13547 GIRIS G3.4 CIKIS G3.4 DN20 PN25",
+    "sprite": "-205px -260px",
+    "row": 7,
+    "col": 3,
+    "spriteId": "parca_07_03"
+  },
+  "VAN01-G1XG1-DN25-PN16": {
+    "ad": "TS 13547 KURESEL VANA GIRIS G1 CIKIS G1 DN25 PN16",
+    "sprite": "-273px -260px",
+    "row": 7,
+    "col": 4,
+    "spriteId": "parca_07_04"
+  },
+  "VAN01-G1-1.4XG1-1.4-DN32": {
+    "ad": "VANA KURESEL TS 13547 GIRIS G1-1.4 CIKIS G1-1.4 DN32 PN25",
+    "sprite": "-341px -260px",
+    "row": 7,
+    "col": 5,
+    "spriteId": "parca_07_05"
+  },
+  "HHOR01-G1.2-01": {
+    "ad": "HORTUM HID. BAG. DUZ G1/2\"",
+    "sprite": "-410px -260px",
+    "row": 7,
+    "col": 6,
+    "spriteId": "parca_07_06"
+  },
+  "HHOR01-G1.2-02": {
+    "ad": "HORTUM HID. BAG. 90 G1/2\"",
+    "sprite": "-478px -260px",
+    "row": 7,
+    "col": 7,
+    "spriteId": "parca_07_07"
+  },
+  "VAN01-G1.2XG1.2": {
+    "ad": "MINI KURESEL VANA GIRIS G1.2 CIKIS G1.2",
+    "sprite": "-546px -260px",
+    "row": 7,
+    "col": 8,
+    "spriteId": "parca_07_08"
+  },
+  "VAN01-G1XG1-DN25": {
+    "ad": "VANA KURESEL TS 13547 GIRIS G1 CIKIS G1 DN25 PN25",
+    "sprite": "-614px -260px",
+    "row": 7,
+    "col": 9,
+    "spriteId": "parca_07_09"
+  },
+  "VAN01-G1-1.2XG1-1.2": {
+    "ad": "VANA TS 13547 KURESEL GIRIS G1-1.2 CIKIS G1-1.2 PN25",
+    "sprite": "-683px -260px",
+    "row": 7,
+    "col": 10,
+    "spriteId": "parca_07_10"
+  },
+  "MAN01-C63-60B": {
+    "ad": "MANOMETRE 60BAR Ø63 ALT GIRIS",
+    "sprite": "-751px -260px",
+    "row": 7,
+    "col": 11,
+    "spriteId": "parca_07_11"
+  },
+  "MAN01-C63-100B": {
+    "ad": "MANOMETRE 100BAR Ø63MM ALT GIRIS",
+    "sprite": "-819px -260px",
+    "row": 7,
+    "col": 12,
+    "spriteId": "parca_07_12"
+  },
+  "MAN01-C63-16B": {
+    "ad": "MANOMETRE 16BAR Ø63MM ALT GIRIS",
+    "sprite": "-887px -260px",
+    "row": 7,
+    "col": 13,
+    "spriteId": "parca_07_13"
+  },
+  "KULP01-087X112-01": {
+    "ad": "BAKALIT TUTMA KOLU 112",
+    "sprite": "-956px -260px",
+    "row": 7,
+    "col": 14,
+    "spriteId": "parca_07_14"
+  },
+  "KULP01-084X85-01": {
+    "ad": "KULP METAL BAG.",
+    "sprite": "-0px -297px",
+    "row": 8,
+    "col": 0,
+    "spriteId": "parca_08_00"
+  },
+  "POM_IP02-340": {
+    "ad": "POMPA MIKSAN IP02-340",
+    "sprite": "-68px -297px",
+    "row": 8,
+    "col": 1,
+    "spriteId": "parca_08_01"
+  },
+  "IC-FLT-Ø40x250": {
+    "ad": "FILTRE ELEMANI Ø40x250 (FILTREC XD250G25A)",
+    "sprite": "-137px -297px",
+    "row": 8,
+    "col": 2,
+    "spriteId": "parca_08_02"
+  },
+  "HTRAK01-G1XG1": {
+    "ad": "RAKOR HIDROLIK TERS G1XG1",
+    "sprite": "-205px -297px",
+    "row": 8,
+    "col": 3,
+    "spriteId": "parca_08_03"
+  },
+  "HTRAK01-G3.4XG3.4": {
+    "ad": "RAKOR HIDROLIK TERS G3.4XG3.4",
+    "sprite": "-273px -297px",
+    "row": 8,
+    "col": 4,
+    "spriteId": "parca_08_04"
+  },
+  "HTRAK01-G1-1.4XG1-1.4": {
+    "ad": "RAKOR HIDROLIK TERS G1-1.4XG1-1.4",
+    "sprite": "-341px -297px",
+    "row": 8,
+    "col": 5,
+    "spriteId": "parca_08_05"
+  },
+  "HORAK02-G1.2-20-01": {
+    "ad": "SARI HORTUM REKORU G1.2-20 MM",
+    "sprite": "-410px -297px",
+    "row": 8,
+    "col": 6,
+    "spriteId": "parca_08_06"
+  },
+  "HORAK02-G2": {
+    "ad": "HORTUM RAKORU G2",
+    "sprite": "-478px -297px",
+    "row": 8,
+    "col": 7,
+    "spriteId": "parca_08_07"
+  },
+  "HORAK01-G1": {
+    "ad": "HIDROLIK HORTUM AGZI G1",
+    "sprite": "-546px -297px",
+    "row": 8,
+    "col": 8,
+    "spriteId": "parca_08_08"
+  },
+  "HORAK01-G1.2": {
+    "ad": "RAKOR HID. HORTUM G1/2\"XØ10",
+    "sprite": "-614px -297px",
+    "row": 8,
+    "col": 9,
+    "spriteId": "parca_08_09"
+  },
+  "NIP02-G2XG2": {
+    "ad": "NIPEL HIDROLIK ARA G2XG2",
+    "sprite": "-683px -297px",
+    "row": 8,
+    "col": 10,
+    "spriteId": "parca_08_10"
+  },
+  "NPOM_IP02-G2XG2": {
+    "ad": "NIPEL HIDROLIK ARA G2XG2",
+    "sprite": "-751px -297px",
+    "row": 8,
+    "col": 11,
+    "spriteId": "parca_08_11"
+  },
+  "NIP01-G1.2XG1.2": {
+    "ad": "NIPEL HIDROLIK ARA G1.2XG1.2",
+    "sprite": "-819px -297px",
+    "row": 8,
+    "col": 12,
+    "spriteId": "parca_08_12"
+  },
+  "NIP01-G1XG1": {
+    "ad": "NIPEL HIDROLIK ARA G1XG1",
+    "sprite": "-887px -297px",
+    "row": 8,
+    "col": 13,
+    "spriteId": "parca_08_13"
+  },
+  "NIP01-G1-1.4XG1-1.4": {
+    "ad": "NIPEL HIDROLIK ARA G1-1.4XG1-1.4",
+    "sprite": "-956px -297px",
+    "row": 8,
+    "col": 14,
+    "spriteId": "parca_08_14"
+  },
+  "NIP02-G1-1.2XG1-1.2": {
+    "ad": "NIPEL HIDROLIK ARA G1-1.2XG1-1.2",
+    "sprite": "-0px -334px",
+    "row": 9,
+    "col": 0,
+    "spriteId": "parca_09_00"
+  },
+  "NPOM_IP02-G1-1.2XG1-1.2": {
+    "ad": "NIPEL HIDROLIK ARA G1-1.2XG1-1.2",
+    "sprite": "-68px -334px",
+    "row": 9,
+    "col": 1,
+    "spriteId": "parca_09_01"
+  },
+  "NIP01-G1.4XG1.4": {
+    "ad": "NIPEL HIDROLIK ARA G1.4XG1.4",
+    "sprite": "-137px -334px",
+    "row": 9,
+    "col": 2,
+    "spriteId": "parca_09_02"
+  },
+  "NIP01-G3.4XG3.4": {
+    "ad": "NIPEL HIDROLIK ARA G3.4XG3.4",
+    "sprite": "-205px -334px",
+    "row": 9,
+    "col": 3,
+    "spriteId": "parca_09_03"
+  },
+  "RUL01-UCFL205": {
+    "ad": "UCFL 205 RULMANLI YATAK",
+    "sprite": "-273px -334px",
+    "row": 9,
+    "col": 4,
+    "spriteId": "parca_09_04"
+  },
+  "RUL01-UCF208": {
+    "ad": "UCF 208 RULMANLI YATAK",
+    "sprite": "-341px -334px",
+    "row": 9,
+    "col": 5,
+    "spriteId": "parca_09_05"
+  },
+  "RUL01-UCF206": {
+    "ad": "UCF 206 RULMANLI YATAK",
+    "sprite": "-410px -334px",
+    "row": 9,
+    "col": 6,
+    "spriteId": "parca_09_06"
+  },
+  "RUL01-UCF207": {
+    "ad": "UCF 207 RULMANLI YATAK",
+    "sprite": "-478px -334px",
+    "row": 9,
+    "col": 7,
+    "spriteId": "parca_09_07"
+  },
+  "RUL01-UCF205": {
+    "ad": "YATAK UCF 205 RULMANLI",
+    "sprite": "-546px -334px",
+    "row": 9,
+    "col": 8,
+    "spriteId": "parca_09_08"
+  },
+  "RUL01-SBPFL205": {
+    "ad": "RULMAN SBPFL 205 YATAKLI",
+    "sprite": "-614px -334px",
+    "row": 9,
+    "col": 9,
+    "spriteId": "parca_09_09"
+  },
+  "RUL01-SBPFL204": {
+    "ad": "RULMAN SBPFL 204 YATAKLI",
+    "sprite": "-683px -334px",
+    "row": 9,
+    "col": 10,
+    "spriteId": "parca_09_10"
+  },
+  "RUL01-6202-ZZ": {
+    "ad": "RULMAN 6202-ZZ (15x35x11) SABIT BILYALI",
+    "sprite": "-751px -334px",
+    "row": 9,
+    "col": 11,
+    "spriteId": "parca_09_11"
+  },
+  "RUL01-6005": {
+    "ad": "RULMAN 6005 (25x47x12) SABIT BILYALI RULMAN",
+    "sprite": "-819px -334px",
+    "row": 9,
+    "col": 12,
+    "spriteId": "parca_09_12"
+  },
+  "RUL01-6003": {
+    "ad": "RULMAN 6003 (17x35x10) BILYALI RULMAN",
+    "sprite": "-887px -334px",
+    "row": 9,
+    "col": 13,
+    "spriteId": "parca_09_13"
+  },
+  "RUL01-6202": {
+    "ad": "RULMAN 6202 (15x35x11) SABIT BILYALI RULMAN",
+    "sprite": "-956px -334px",
+    "row": 9,
+    "col": 14,
+    "spriteId": "parca_09_14"
+  },
+  "RAK01-PG21-02": {
+    "ad": "RAKOR PG21 METAL KABLO",
+    "sprite": "-0px -371px",
+    "row": 10,
+    "col": 0,
+    "spriteId": "parca_10_00"
+  },
+  "PUL05-M6-01": {
+    "ad": "DIN 6340 M6 KALIN PUL GALVANIZLI",
+    "sprite": "-68px -371px",
+    "row": 10,
+    "col": 1,
+    "spriteId": "parca_10_01"
+  },
+  "PUL04-M16": {
+    "ad": "GENIS PUL M16 DIN 9021",
+    "sprite": "-137px -371px",
+    "row": 10,
+    "col": 2,
+    "spriteId": "parca_10_02"
+  },
+  "PUL04-M10": {
+    "ad": "GENIS PUL M10 DIN 9021",
+    "sprite": "-205px -371px",
+    "row": 10,
+    "col": 3,
+    "spriteId": "parca_10_03"
+  },
+  "PUL04-M8": {
+    "ad": "GENIS PUL M8 DIN 9021",
+    "sprite": "-273px -371px",
+    "row": 10,
+    "col": 4,
+    "spriteId": "parca_10_04"
+  },
+  "PUL01-M16": {
+    "ad": "DUZ PUL M16 DIN 125",
+    "sprite": "-341px -371px",
+    "row": 10,
+    "col": 5,
+    "spriteId": "parca_10_05"
+  },
+  "PUL01-M14": {
+    "ad": "PUL DUZ M14 DIN 125",
+    "sprite": "-410px -371px",
+    "row": 10,
+    "col": 6,
+    "spriteId": "parca_10_06"
+  },
+  "PUL01-M12": {
+    "ad": "DUZ PUL M12 DIN 125",
+    "sprite": "-478px -371px",
+    "row": 10,
+    "col": 7,
+    "spriteId": "parca_10_07"
+  },
+  "PUL01-M6": {
+    "ad": "PUL DUZ M6 DIN 125",
+    "sprite": "-546px -371px",
+    "row": 10,
+    "col": 8,
+    "spriteId": "parca_10_08"
+  },
+  "PUL01-M8": {
+    "ad": "PUL DIN 125 M8 DUZ GALVANIZLI",
+    "sprite": "-614px -371px",
+    "row": 10,
+    "col": 9,
+    "spriteId": "parca_10_09"
+  },
+  "PUL01-M10": {
+    "ad": "PUL DUZ M10 DIN 125",
+    "sprite": "-683px -371px",
+    "row": 10,
+    "col": 10,
+    "spriteId": "parca_10_10"
+  },
+  "PSART01-G1.4": {
+    "ad": "PNOMATIK SARTLANDIRICI FESTO MS4-LFR G1/4",
+    "sprite": "-751px -371px",
+    "row": 10,
+    "col": 11,
+    "spriteId": "parca_10_11"
+  },
+  "PER-M3-01": {
+    "ad": "PERCIN KOR BOMBE M3",
+    "sprite": "-819px -371px",
+    "row": 10,
+    "col": 12,
+    "spriteId": "parca_10_12"
+  },
+  "PRAK01-12-1_2G": {
+    "ad": "RAKOR BORU PNOMATIK 90 DERECE DIRSEK Ø12",
+    "sprite": "-887px -371px",
+    "row": 10,
+    "col": 13,
+    "spriteId": "parca_10_13"
+  },
+  "PRAK01-16-1_2G": {
+    "ad": "PNOMATIK 90 DERECE DİRSEK RAKOR CAP16MM BORU",
+    "sprite": "-956px -371px",
+    "row": 10,
+    "col": 14,
+    "spriteId": "parca_10_14"
+  },
+  "POM01-MIKSAN-HCA-03": {
+    "ad": "MIKSAN HCA-03",
+    "sprite": "-0px -408px",
+    "row": 11,
+    "col": 0,
+    "spriteId": "parca_11_00"
+  },
+  "POM01-MIKSAN-HCB-25": {
+    "ad": "MIKSAN HCB25",
+    "sprite": "-68px -408px",
+    "row": 11,
+    "col": 1,
+    "spriteId": "parca_11_01"
+  },
+  "POM01-MIKSAN-POM_HCA-06-04": {
+    "ad": "MIKSAN HCA 06-04",
+    "sprite": "-137px -408px",
+    "row": 11,
+    "col": 2,
+    "spriteId": "parca_11_02"
+  },
+  "POM01-MIKSAN-GP 2_320": {
+    "ad": "MIKSAN GP/GPA 2-320",
+    "sprite": "-205px -408px",
+    "row": 11,
+    "col": 3,
+    "spriteId": "parca_11_03"
+  },
+  "POM01-MIKSAN-EP_152_480": {
+    "ad": "MIKSAN EP 152-480",
+    "sprite": "-273px -408px",
+    "row": 11,
+    "col": 4,
+    "spriteId": "parca_11_04"
+  },
+  "POM01-GRUNDFOS-MTH2_7_7-01": {
+    "ad": "GRUNDFOS MTH02-7-7xMG80Cx1.1kW",
+    "sprite": "-341px -408px",
+    "row": 11,
+    "col": 5,
+    "spriteId": "parca_11_05"
+  },
+  "POM01-MIKSAN-EP_153_520": {
+    "ad": "MIKSAN EP153-520",
+    "sprite": "-410px -408px",
+    "row": 11,
+    "col": 6,
+    "spriteId": "parca_11_06"
+  },
+  "PIM01-3.2X2.5X25-01": {
+    "ad": "DIN 94 Ø3.2X25 MM GALVANIZLI KOPILYA",
+    "sprite": "-478px -408px",
+    "row": 11,
+    "col": 7,
+    "spriteId": "parca_11_07"
+  },
+  "PAK01-86X86-01": {
+    "ad": "PAKO ILERI-GERI 86X86 OTOMASYON SALTERI",
+    "sprite": "-546px -408px",
+    "row": 11,
+    "col": 8,
+    "spriteId": "parca_11_08"
+  },
+  "PAB01-M24X200": {
+    "ad": "M24 BAG. Ø160MM YUKSEKLIK 200 MM KAUCUK TABANLI PABUC",
+    "sprite": "-614px -408px",
+    "row": 11,
+    "col": 9,
+    "spriteId": "parca_11_09"
+  },
+  "PAB01-M16X110": {
+    "ad": "M16 BAGLANTILI 3MM GALVANIZ SACLI PABUC",
+    "sprite": "-683px -408px",
+    "row": 11,
+    "col": 10,
+    "spriteId": "parca_11_10"
+  },
+  "PAB01-M12X150": {
+    "ad": "BAKALIT AYAK",
+    "sprite": "-751px -408px",
+    "row": 11,
+    "col": 11,
+    "spriteId": "parca_11_11"
+  },
+  "PAB03-M16X140": {
+    "ad": "M16 BAG. Ø80MM YUKSEKLIK 140 MM KAUCUK TABANLI PABUC",
+    "sprite": "-819px -408px",
+    "row": 11,
+    "col": 12,
+    "spriteId": "parca_11_12"
+  },
+  "PAB01-M16X150": {
+    "ad": "M16 BAGLANTILI Ø80MM YUKSEKLIK 140 MM KAUCUK TABANLI PABUC",
+    "sprite": "-887px -408px",
+    "row": 11,
+    "col": 13,
+    "spriteId": "parca_11_13"
+  },
+  "PAB01-M12X140": {
+    "ad": "M12 BAGLANTILI Ø80MM YUKSEKLIK 140 MM KAUCUK TABANLI PABUC",
+    "sprite": "-956px -408px",
+    "row": 11,
+    "col": 14,
+    "spriteId": "parca_11_14"
+  },
+  "PAN01-800X600X200": {
+    "ad": "EO 80 60 20 D MONOBLOK PANO",
+    "sprite": "-0px -445px",
+    "row": 12,
+    "col": 0,
+    "spriteId": "parca_12_00"
+  },
+  "PAN01-500X500x200": {
+    "ad": "EO 50 50 20 D MONOBLOK PANO",
+    "sprite": "-68px -445px",
+    "row": 12,
+    "col": 1,
+    "spriteId": "parca_12_01"
+  },
+  "PAN01-500X400X200": {
+    "ad": "EO 50 40 20 D MONOBLOK PANO",
+    "sprite": "-137px -445px",
+    "row": 12,
+    "col": 2,
+    "spriteId": "parca_12_02"
+  },
+  "PAN01-200X300X150": {
+    "ad": "EO 30 20 15 D MONOBLOK PANO",
+    "sprite": "-205px -445px",
+    "row": 12,
+    "col": 3,
+    "spriteId": "parca_12_03"
+  },
+  "PAN01-400X400x200": {
+    "ad": "EO 40 40 20 D MONOBLOK PANO",
+    "sprite": "-273px -445px",
+    "row": 12,
+    "col": 4,
+    "spriteId": "parca_12_04"
+  },
+  "PAN01-400X300X200": {
+    "ad": "EO 40 30 20 D MONOBLOK PANO",
+    "sprite": "-341px -445px",
+    "row": 12,
+    "col": 5,
+    "spriteId": "parca_12_05"
+  },
+  "MOT01-YILMAZ-KR373-1.5KW-21DD": {
+    "ad": "YILMAZ MARKA KR373 90 GOVDE 1.5 KW 21DD MIL GIRISLI MOTORLU REDUKTOR",
+    "sprite": "-410px -445px",
+    "row": 12,
+    "col": 6,
+    "spriteId": "parca_12_06"
+  },
+  "NOZ-FILT-5''x500Mcr": {
+    "ad": "FILTRE NOZUL 5\"-500Mcr",
+    "sprite": "-478px -445px",
+    "row": 12,
+    "col": 7,
+    "spriteId": "parca_12_07"
+  },
+  "MOT01-P-P6Q-0.37KW-5DD_2": {
+    "ad": "SDA063 FINEX REDUKTOR MILI",
+    "sprite": "-546px -445px",
+    "row": 12,
+    "col": 8,
+    "spriteId": "parca_12_08"
+  },
+  "MOT01-SDA063-0.18KW-5DD-1": {
+    "ad": "SDA063 FINEX REDUKTOR MILI",
+    "sprite": "-614px -445px",
+    "row": 12,
+    "col": 9,
+    "spriteId": "parca_12_09"
+  },
+  "MOT01-SDA063-0.18KW-5DD-3": {
+    "ad": "0,18KW ELEKTRIK MOTORU",
+    "sprite": "-683px -445px",
+    "row": 12,
+    "col": 10,
+    "spriteId": "parca_12_10"
+  },
+  "MOT01-P-P6Q-0.37KW-5DD_1": {
+    "ad": "ZET 63 GOVDE I310 REDUKTOR",
+    "sprite": "-751px -445px",
+    "row": 12,
+    "col": 11,
+    "spriteId": "parca_12_11"
+  },
+  "MOT01-SDA063-0.18KW-5DD-2": {
+    "ad": "SDA063 FINEX REDUKTOR",
+    "sprite": "-819px -445px",
+    "row": 12,
+    "col": 12,
+    "spriteId": "parca_12_12"
+  },
+  "MOT01-P-P6Q-0.37KW-5DD_3": {
+    "ad": "ELK 0.37KW 2EL071M4C FC 71 GOVDE ELEKTRIK MOTORU",
+    "sprite": "-887px -445px",
+    "row": 12,
+    "col": 13,
+    "spriteId": "parca_12_13"
+  },
+  "MOT01-F161G-0.14KW-5DD": {
+    "ad": "FINEX REDUKTOR 0.14 KW F161G 5D-DK",
+    "sprite": "-956px -445px",
+    "row": 12,
+    "col": 14,
+    "spriteId": "parca_12_14"
+  },
+  "MOT01-FINEX-SDR75_90B14-0.75KW-9DD": {
+    "ad": "FINEX 75 GOVDE 0.75KW 9DD MIL GIRISLI MOTORLU REDUKTOR",
+    "sprite": "-0px -483px",
+    "row": 13,
+    "col": 0,
+    "spriteId": "parca_13_00"
+  },
+  "RUL01-UCT206": {
+    "ad": "UCT 206 YATAKLI RULMAN",
+    "sprite": "-68px -483px",
+    "row": 13,
+    "col": 1,
+    "spriteId": "parca_13_01"
+  },
+  "RUL01-UCT207": {
+    "ad": "UCT 207 YATAKLI RULMAN",
+    "sprite": "-137px -483px",
+    "row": 13,
+    "col": 2,
+    "spriteId": "parca_13_02"
+  },
+  "DIR01-G1.2": {
+    "ad": "DIRSEK DOKUM KUYRUKLU G1.2",
+    "sprite": "-205px -483px",
+    "row": 13,
+    "col": 3,
+    "spriteId": "parca_13_03"
+  },
+  "DIR01-G1XG1": {
+    "ad": "DOKUM KUYRUKLU DIRSEK G1XG1",
+    "sprite": "-273px -483px",
+    "row": 13,
+    "col": 4,
+    "spriteId": "parca_13_04"
+  },
+  "CIV05-M6X12-01": {
+    "ad": "CIVATA ISO 7380-2 M6X12 BOMBE BASLI FLANSLI IMBUS 10.9 KALITE GALVANIZLI",
+    "sprite": "-341px -483px",
+    "row": 13,
+    "col": 5,
+    "spriteId": "parca_13_05"
+  },
+  "CIV05-M6X12-03": {
+    "ad": "CIVATA ISO 7380-2 M6X12 BOMBE BASLI FLANSLI IMBUS 10.9 KALITE INOX",
+    "sprite": "-410px -483px",
+    "row": 13,
+    "col": 6,
+    "spriteId": "parca_13_06"
+  },
+  "CIV05-M5X10-02": {
+    "ad": "CIVATA ISO 7380-2 M5X10 BOMBE BASLI FLANSLI IMBUS 10.9 KALITE SIYAH",
+    "sprite": "-478px -483px",
+    "row": 13,
+    "col": 7,
+    "spriteId": "parca_13_07"
+  },
+  "CIV04-M10X35-01": {
+    "ad": "DIN 7991 M10X35 HAVSA BASLI 10.9 KALITE GALVANIZLI CIVATA",
+    "sprite": "-546px -483px",
+    "row": 13,
+    "col": 8,
+    "spriteId": "parca_13_08"
+  },
+  "CIV04-M8X20-01": {
+    "ad": "DIN 7991 M8X20 HAVSA BASLI 10.9 KALITE GALVANIZLI CIVATA",
+    "sprite": "-614px -483px",
+    "row": 13,
+    "col": 9,
+    "spriteId": "parca_13_09"
+  },
+  "CIV04-M8X20-02": {
+    "ad": "DIN 7991 M8X20 HAVSA BASLI 10.9 KALITE SIYAH CIVATA",
+    "sprite": "-683px -483px",
+    "row": 13,
+    "col": 10,
+    "spriteId": "parca_13_10"
+  },
+  "CIV04-M6X20-01": {
+    "ad": "DIN 7991 M6X20 HAVSA BASLI 10.9 KALITE GALVANIZLI CIVATA",
+    "sprite": "-751px -483px",
+    "row": 13,
+    "col": 11,
+    "spriteId": "parca_13_11"
+  },
+  "CIV04-M10X25-01": {
+    "ad": "DIN 7991 M10X20 HAVSA BASLI 10.9 KALITE GALVANIZLI CIVATA",
+    "sprite": "-819px -483px",
+    "row": 13,
+    "col": 12,
+    "spriteId": "parca_13_12"
+  },
+  "CIV04-M5X10-01": {
+    "ad": "CIVATA DIN 7991 M5X10 HAVSA BASLI 10.9 KALITE GALVANIZLI",
+    "sprite": "-887px -483px",
+    "row": 13,
+    "col": 13,
+    "spriteId": "parca_13_13"
+  },
+  "CIV03-M16X30-01": {
+    "ad": "DIN 912 M16X30 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-956px -483px",
+    "row": 13,
+    "col": 14,
+    "spriteId": "parca_13_14"
+  },
+  "CIV03-M14X40-02": {
+    "ad": "DIN 912 M14X40 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-0px -520px",
+    "row": 14,
+    "col": 0,
+    "spriteId": "parca_14_00"
+  },
+  "CIV03-M14X30-01": {
+    "ad": "CIVATA DIN 912 M14X30 IMBUS TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-68px -520px",
+    "row": 14,
+    "col": 1,
+    "spriteId": "parca_14_01"
+  },
+  "CIV03-M12X100-01": {
+    "ad": "DIN 912 M12X100 IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-137px -520px",
+    "row": 14,
+    "col": 2,
+    "spriteId": "parca_14_02"
+  },
+  "CIV04-M6X12-01": {
+    "ad": "DIN 7991 M6X12 HAVSA BASLI 10.9 KALITE GALVANIZLI CIVATA",
+    "sprite": "-205px -520px",
+    "row": 14,
+    "col": 3,
+    "spriteId": "parca_14_03"
+  },
+  "CIV03-M12X35-01": {
+    "ad": "DIN 912 M12X35 IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-273px -520px",
+    "row": 14,
+    "col": 4,
+    "spriteId": "parca_14_04"
+  },
+  "CIV03-M12X30-01": {
+    "ad": "DIN 912 M12X30 IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-341px -520px",
+    "row": 14,
+    "col": 5,
+    "spriteId": "parca_14_05"
+  },
+  "CIV03-M12X20-02": {
+    "ad": "DIN 912 M12X20 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-410px -520px",
+    "row": 14,
+    "col": 6,
+    "spriteId": "parca_14_06"
+  },
+  "CIV03-M10X30-02": {
+    "ad": "CIVATA DIN 912 M10X30 IMBUS TAM PASO 8.8 KALITE SIYAH",
+    "sprite": "-478px -520px",
+    "row": 14,
+    "col": 7,
+    "spriteId": "parca_14_07"
+  },
+  "CIV03-M10X30-01": {
+    "ad": "DIN 912 M10X30 IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-546px -520px",
+    "row": 14,
+    "col": 8,
+    "spriteId": "parca_14_08"
+  },
+  "CIV03-M10X20-02": {
+    "ad": "DIN 912 M10X20 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-614px -520px",
+    "row": 14,
+    "col": 9,
+    "spriteId": "parca_14_09"
+  },
+  "CIV03-M10X20-01": {
+    "ad": "CIVATA DIN 912 M10X20 IMBUS TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-683px -520px",
+    "row": 14,
+    "col": 10,
+    "spriteId": "parca_14_10"
+  },
+  "CIV03-M8X30-02": {
+    "ad": "CIVATA DIN 912 M8X30 IMBUS TAM PASO 8.8 KALITE SIYAH",
+    "sprite": "-751px -520px",
+    "row": 14,
+    "col": 11,
+    "spriteId": "parca_14_11"
+  },
+  "CIV03-M8X30-01": {
+    "ad": "DIN 912 M8X30 IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-819px -520px",
+    "row": 14,
+    "col": 12,
+    "spriteId": "parca_14_12"
+  },
+  "CIV03-M10X25-02": {
+    "ad": "DIN 912 M10X25 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-887px -520px",
+    "row": 14,
+    "col": 13,
+    "spriteId": "parca_14_13"
+  },
+  "CIV01-M12X45-01": {
+    "ad": "DIN 933 M12X45 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-956px -520px",
+    "row": 14,
+    "col": 14,
+    "spriteId": "parca_14_14"
+  },
+  "CIV01-M12X20-01": {
+    "ad": "DIN 933 M12X20 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-0px -557px",
+    "row": 15,
+    "col": 0,
+    "spriteId": "parca_15_00"
+  },
+  "CIV01-M12X40-01": {
+    "ad": "CIVATA DIN 933 M12X40 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-68px -557px",
+    "row": 15,
+    "col": 1,
+    "spriteId": "parca_15_01"
+  },
+  "CIV01-M10X35-01": {
+    "ad": "DIN 933 M10X35 AKB TAM PASO 8.8 KALITE GALV. CIVATA",
+    "sprite": "-137px -557px",
+    "row": 15,
+    "col": 2,
+    "spriteId": "parca_15_02"
+  },
+  "CIV01-M12X45-02": {
+    "ad": "DIN 933 M12X45 ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-205px -557px",
+    "row": 15,
+    "col": 3,
+    "spriteId": "parca_15_03"
+  },
+  "CIV01-M10X20-01": {
+    "ad": "CIVATA DIN 933 M10X20 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-273px -557px",
+    "row": 15,
+    "col": 4,
+    "spriteId": "parca_15_04"
+  },
+  "CIV01-M8X30-01": {
+    "ad": "DIN 933 M8X30 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-341px -557px",
+    "row": 15,
+    "col": 5,
+    "spriteId": "parca_15_05"
+  },
+  "CIV01-M8X25-02": {
+    "ad": "DIN 933 M8X25 ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-410px -557px",
+    "row": 15,
+    "col": 6,
+    "spriteId": "parca_15_06"
+  },
+  "CIV01-M8X16-02": {
+    "ad": "DIN 933 M8x16 ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-478px -557px",
+    "row": 15,
+    "col": 7,
+    "spriteId": "parca_15_07"
+  },
+  "CIV01-M6X12-01": {
+    "ad": "ISO 7380 M6X12 BOMBE BASLI IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-546px -557px",
+    "row": 15,
+    "col": 8,
+    "spriteId": "parca_15_08"
+  },
+  "CIV01-M8X16-01": {
+    "ad": "CIVATA DIN 933 M8x16 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-614px -557px",
+    "row": 15,
+    "col": 9,
+    "spriteId": "parca_15_09"
+  },
+  "CIV01-M6X20-01": {
+    "ad": "CIVATA DIN 933 M6X20 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-683px -557px",
+    "row": 15,
+    "col": 10,
+    "spriteId": "parca_15_10"
+  },
+  "CON01-UCFL205-01": {
+    "ad": "CONTA UCFL 205 YATAKLI RULMAN ICIN",
+    "sprite": "-751px -557px",
+    "row": 15,
+    "col": 11,
+    "spriteId": "parca_15_11"
+  },
+  "CIV01-M8X20-01": {
+    "ad": "DIN 933 M8X20 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-819px -557px",
+    "row": 15,
+    "col": 12,
+    "spriteId": "parca_15_12"
+  },
+  "BIL01-M6": {
+    "ad": "BILYA Ø6 TANE",
+    "sprite": "-887px -557px",
+    "row": 15,
+    "col": 13,
+    "spriteId": "parca_15_13"
+  },
+  "CIV03-M8X25-02": {
+    "ad": "DIN 912 M8X25 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-956px -557px",
+    "row": 15,
+    "col": 14,
+    "spriteId": "parca_15_14"
+  },
+  "CIV03-M8X20-02": {
+    "ad": "DIN 912 M8X20 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-0px -594px",
+    "row": 16,
+    "col": 0,
+    "spriteId": "parca_16_00"
+  },
+  "CIV03-M8X16-02": {
+    "ad": "DIN 912 M8X16 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-68px -594px",
+    "row": 16,
+    "col": 1,
+    "spriteId": "parca_16_01"
+  },
+  "CIV03-M6X110-01": {
+    "ad": "DIN 912 M6X110 IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-137px -594px",
+    "row": 16,
+    "col": 2,
+    "spriteId": "parca_16_02"
+  },
+  "CIV03-M8X10-02": {
+    "ad": "DIN 912 M8X10 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-205px -594px",
+    "row": 16,
+    "col": 3,
+    "spriteId": "parca_16_03"
+  },
+  "CIV03-M8X25-01": {
+    "ad": "CIVATA DIN 912 M8X25 IMBUS TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-273px -594px",
+    "row": 16,
+    "col": 4,
+    "spriteId": "parca_16_04"
+  },
+  "CIV03-M8X16-01": {
+    "ad": "CIVATA DIN 912 M8X16 IMBUS TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-341px -594px",
+    "row": 16,
+    "col": 5,
+    "spriteId": "parca_16_05"
+  },
+  "CIV03-M6X20-02": {
+    "ad": "CIVATA DIN 912 M6X20 IMBUS TAM PASO 8.8 KALITE SIYAH",
+    "sprite": "-410px -594px",
+    "row": 16,
+    "col": 6,
+    "spriteId": "parca_16_06"
+  },
+  "CIV03-M6X20-01": {
+    "ad": "CIVATA DIN 912 M6X20 IMBUS TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-478px -594px",
+    "row": 16,
+    "col": 7,
+    "spriteId": "parca_16_07"
+  },
+  "CIV03-M6X16-02": {
+    "ad": "CIVATA DIN 912 M6X16 IMBUS TAM PASO 8.8 KALITE SIYAH",
+    "sprite": "-546px -594px",
+    "row": 16,
+    "col": 8,
+    "spriteId": "parca_16_08"
+  },
+  "CIV03-M6X10-02": {
+    "ad": "DIN 912 M6X10 IMBUS TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-614px -594px",
+    "row": 16,
+    "col": 9,
+    "spriteId": "parca_16_09"
+  },
+  "CIV03-M5X50-01": {
+    "ad": "DIN 912 M5X50 IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-683px -594px",
+    "row": 16,
+    "col": 10,
+    "spriteId": "parca_16_10"
+  },
+  "CIV02-M8X16-02": {
+    "ad": "CIVATA DIN 6921 M8X16 FLANSLI ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH",
+    "sprite": "-751px -594px",
+    "row": 16,
+    "col": 11,
+    "spriteId": "parca_16_11"
+  },
+  "CIV02-M8x30-01": {
+    "ad": "CIVATA DIN 6921 M8X30 FLANSLI ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-819px -594px",
+    "row": 16,
+    "col": 12,
+    "spriteId": "parca_16_12"
+  },
+  "CIV02-M8x20-02": {
+    "ad": "CIVATA DIN 6921 M8X20 FLANSLI ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH",
+    "sprite": "-887px -594px",
+    "row": 16,
+    "col": 13,
+    "spriteId": "parca_16_13"
+  },
+  "CIV01-M16X140-01": {
+    "ad": "DIN 933 M16X140 ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH GALVANIZLI",
+    "sprite": "-956px -594px",
+    "row": 16,
+    "col": 14,
+    "spriteId": "parca_16_14"
+  },
+  "CIV02-M6X12-02": {
+    "ad": "DIN 6921 M6X12 FLANSLI ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-0px -631px",
+    "row": 17,
+    "col": 0,
+    "spriteId": "parca_17_00"
+  },
+  "CIV01-M16X60-01": {
+    "ad": "DIN 933 M16X60 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-68px -631px",
+    "row": 17,
+    "col": 1,
+    "spriteId": "parca_17_01"
+  },
+  "CIV01-M14X40-02": {
+    "ad": "DIN 933 M14x40 ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-137px -631px",
+    "row": 17,
+    "col": 2,
+    "spriteId": "parca_17_02"
+  },
+  "40X40-1": {
+    "ad": "MENTESE 40X40 SIYAH",
+    "sprite": "-205px -631px",
+    "row": 17,
+    "col": 3,
+    "spriteId": "parca_17_03"
+  },
+  "40X40-2": {
+    "ad": "MENTESE 40X40 SIYAH",
+    "sprite": "-273px -631px",
+    "row": 17,
+    "col": 4,
+    "spriteId": "parca_17_04"
+  },
+  "YAY02-21-16-60": {
+    "ad": "YAY BASKI DIS Ø21 IC Ø16 BOY 60 MM",
+    "sprite": "-341px -631px",
+    "row": 17,
+    "col": 5,
+    "spriteId": "parca_17_05"
+  },
+  "YAY01-3S-50-102": {
+    "ad": "ISO 10243 AGIR YUK KALIP YAYI-3S-102-50-25-KIRMIZI",
+    "sprite": "-410px -631px",
+    "row": 17,
+    "col": 6,
+    "spriteId": "parca_17_06"
+  },
+  "VAL01-DURAVIS-NV-01": {
+    "ad": "VALF DURAVIS MARKA NV 321C024DC MODEL PNOMATIK KONTROL",
+    "sprite": "-478px -631px",
+    "row": 17,
+    "col": 7,
+    "spriteId": "parca_17_07"
+  },
+  "VAL02-G3.4": {
+    "ad": "VALF YUKSEK BASINC G3/4\"",
+    "sprite": "-546px -631px",
+    "row": 17,
+    "col": 8,
+    "spriteId": "parca_17_08"
+  },
+  "VAL02-G3.4-10-2": {
+    "ad": "VALF 3/4\" BSP 10/2 BASINC AYAR BLOGU - KELEBEK VIDA AYARLI",
+    "sprite": "-614px -631px",
+    "row": 17,
+    "col": 9,
+    "spriteId": "parca_17_09"
+  },
+  "VAL02-G1.2-10-2": {
+    "ad": "1/2\" BSP 10/2 BASINC AYAR BLOGU - KELEBEK VIDA AYARLI",
+    "sprite": "-683px -631px",
+    "row": 17,
+    "col": 10,
+    "spriteId": "parca_17_10"
+  },
+  "VAL02-G1": {
+    "ad": "VALF PNO. AKTUATORLU G1\"",
+    "sprite": "-751px -631px",
+    "row": 17,
+    "col": 11,
+    "spriteId": "parca_17_11"
+  },
+  "VAL02-G1-1.2": {
+    "ad": "VALF PNO. AKTUATORLU G1 1/4\"",
+    "sprite": "-819px -631px",
+    "row": 17,
+    "col": 12,
+    "spriteId": "parca_17_12"
+  },
+  "TERCUP01-G1.2-01": {
+    "ad": "TERMOCOUPLE G1.2",
+    "sprite": "-887px -631px",
+    "row": 17,
+    "col": 13,
+    "spriteId": "parca_17_13"
+  },
+  "TEK02-EM04-ZKZ-125F": {
+    "ad": "TEKER DONER TABLALI MIL BAG.LI FRENLI EM 04 ZKZ 125 F POLIAMID",
+    "sprite": "-956px -631px",
+    "row": 17,
+    "col": 14,
+    "spriteId": "parca_17_14"
+  },
+  "TEK04-PMD-55": {
+    "ad": "TEKER Ø55 POLIAMID",
+    "sprite": "-0px -668px",
+    "row": 18,
+    "col": 0,
+    "spriteId": "parca_18_00"
+  },
+  "SEN_TRNSM01-G1.4": {
+    "ad": "BASINC TRANSMITTER GEFRAN-KS-N-E-Z-B01C-M-V-539 100 BAR",
+    "sprite": "-68px -668px",
+    "row": 18,
+    "col": 1,
+    "spriteId": "parca_18_01"
+  },
+  "TEK02-ED02-VBP-80": {
+    "ad": "TEKER SABIT TABLALI ED01 VBP 80 DOKUM UZERI PU KAPLI",
+    "sprite": "-137px -668px",
+    "row": 18,
+    "col": 2,
+    "spriteId": "parca_18_02"
+  },
+  "TEK01-ED01-VKP-80": {
+    "ad": "TEKER DONER TABLALI ED01 VKP 80 DOKUM UZERI PU KAPLI",
+    "sprite": "-205px -668px",
+    "row": 18,
+    "col": 3,
+    "spriteId": "parca_18_03"
+  },
+  "TEK01-ED01-VKP-80F": {
+    "ad": "TEKER DONER TABLALI FRENLI ED01 VKP 80F DOKUM UZERI PU KAPLI",
+    "sprite": "-273px -668px",
+    "row": 18,
+    "col": 4,
+    "spriteId": "parca_18_04"
+  },
+  "TEK01-ED01-VBP-125": {
+    "ad": "TEKER DONER TABLALI ED01 VBP 125 POLIAMID",
+    "sprite": "-341px -668px",
+    "row": 18,
+    "col": 5,
+    "spriteId": "parca_18_05"
+  },
+  "TEK02-ED02-VBP-125": {
+    "ad": "TEKER SABIT TABLALI ED02-VBP-125 DOKUM UZERI PU KAPLI",
+    "sprite": "-410px -668px",
+    "row": 18,
+    "col": 6,
+    "spriteId": "parca_18_06"
+  },
+  "TEK01-ED01-VKV-55": {
+    "ad": "TEKER DONER TABLALI ED 01 VKV 55 DOKUM",
+    "sprite": "-478px -668px",
+    "row": 18,
+    "col": 7,
+    "spriteId": "parca_18_07"
+  },
+  "TERKOP01-PT100-01": {
+    "ad": "PT100 TERMOKUPL ISI ALGILAYICI",
+    "sprite": "-546px -668px",
+    "row": 18,
+    "col": 8,
+    "spriteId": "parca_18_08"
+  },
+  "TAP01-G3.4": {
+    "ad": "DIN 910 KOR TAPA G3.4",
+    "sprite": "-614px -668px",
+    "row": 18,
+    "col": 9,
+    "spriteId": "parca_18_09"
+  },
+  "TAP01-G2": {
+    "ad": "TAPA DIN 910 KOR G2",
+    "sprite": "-683px -668px",
+    "row": 18,
+    "col": 10,
+    "spriteId": "parca_18_10"
+  },
+  "TAP01-G1.2": {
+    "ad": "DIN 910 KOR TAPA G1.2",
+    "sprite": "-751px -668px",
+    "row": 18,
+    "col": 11,
+    "spriteId": "parca_18_11"
+  },
+  "TERAL POMPA VKP-091J": {
+    "ad": "TERAL POMPA VKP-091J",
+    "sprite": "-819px -668px",
+    "row": 18,
+    "col": 12,
+    "spriteId": "parca_18_12"
+  },
+  "TAP02-G1": {
+    "ad": "BSP KORTAPA 1''",
+    "sprite": "-887px -668px",
+    "row": 18,
+    "col": 13,
+    "spriteId": "parca_18_13"
+  },
+  "TAP01-G1": {
+    "ad": "DIN 910 KOR TAPA G1",
+    "sprite": "-956px -668px",
+    "row": 18,
+    "col": 14,
+    "spriteId": "parca_18_14"
+  },
+  "TEK01-ED01-HKZ-55": {
+    "ad": "TEKER DONER TABLALI ED 01 HKZ 55 POLIAMID",
+    "sprite": "-0px -705px",
+    "row": 19,
+    "col": 0,
+    "spriteId": "parca_19_00"
+  },
+  "SET01-M8X16": {
+    "ad": "SETSKUR DIN 916 M8X16 GALVANIZLI",
+    "sprite": "-68px -705px",
+    "row": 19,
+    "col": 1,
+    "spriteId": "parca_19_01"
+  },
+  "SWI01-DANFOSS": {
+    "ad": "SWITCH BASINC DANFOSS 060-113366 KP35",
+    "sprite": "-137px -705px",
+    "row": 19,
+    "col": 2,
+    "spriteId": "parca_19_02"
+  },
+  "SET01-M8X10-02": {
+    "ad": "SETSKUR CIVATA M8X10 DIN914",
+    "sprite": "-205px -705px",
+    "row": 19,
+    "col": 3,
+    "spriteId": "parca_19_03"
+  },
+  "SEN01-SICK-GRL18-P2432": {
+    "ad": "SICK MARKA-GRL18 P2432 URUN KODLU M18 FOTOSEL SENSOR",
+    "sprite": "-273px -705px",
+    "row": 19,
+    "col": 4,
+    "spriteId": "parca_19_04"
+  },
+  "SEN01-SICK-GTB6-P4211-DN25": {
+    "ad": "SENR01-SICK-GTB6-P4211-DN25",
+    "sprite": "-341px -705px",
+    "row": 19,
+    "col": 5,
+    "spriteId": "parca_19_05"
+  },
+  "SEN01-M12-01": {
+    "ad": "SENSOR LEUZE M12 ENDUKTIF SOKETLI",
+    "sprite": "-410px -705px",
+    "row": 19,
+    "col": 6,
+    "spriteId": "parca_19_06"
+  },
+  "SOMDR01-81-01-METAL": {
+    "ad": "TOP SAMANDIRA METAL",
+    "sprite": "-478px -705px",
+    "row": 19,
+    "col": 7,
+    "spriteId": "parca_19_07"
+  },
+  "SEN01-IFM-LI5143-01": {
+    "ad": "SENSOR IFM MARKA LI5143 IKILI SEVIYE",
+    "sprite": "-546px -705px",
+    "row": 19,
+    "col": 8,
+    "spriteId": "parca_19_08"
+  },
+  "SOM11-M8-01": {
+    "ad": "SOMUN DIN 929 AKB BASLI M8 KAYNAK",
+    "sprite": "-614px -705px",
+    "row": 19,
+    "col": 9,
+    "spriteId": "parca_19_09"
+  },
+  "SOM11-M10-01": {
+    "ad": "DIN 929 AKB BASLI M10 KAYNAK SOMUNU",
+    "sprite": "-683px -705px",
+    "row": 19,
+    "col": 10,
+    "spriteId": "parca_19_10"
+  },
+  "SOM11-M6-01": {
+    "ad": "SOMUN DIN 929 AKB BASLI M6 KAYNAK",
+    "sprite": "-751px -705px",
+    "row": 19,
+    "col": 11,
+    "spriteId": "parca_19_11"
+  },
+  "SOM07-M5-01": {
+    "ad": "DIN 315 M5 KELEBEK SOMUN",
+    "sprite": "-819px -705px",
+    "row": 19,
+    "col": 12,
+    "spriteId": "parca_19_12"
+  },
+  "SEN-0003": {
+    "ad": "LEUZE 18MM KABLOLU UZUN IS 118MM-4NO-8EO",
+    "sprite": "-887px -705px",
+    "row": 19,
+    "col": 13,
+    "spriteId": "parca_19_13"
+  },
+  "ZINY01-20B1-01": {
+    "ad": "20B-1 ZINCIR YANAGI SIYAH",
+    "sprite": "-956px -705px",
+    "row": 19,
+    "col": 14,
+    "spriteId": "parca_19_14"
+  },
+  "ZINY01-16B1-01": {
+    "ad": "STD 16B1 ZİNCİR YANAGI SİYAH",
+    "sprite": "-0px -742px",
+    "row": 20,
+    "col": 0,
+    "spriteId": "parca_20_00"
+  },
+  "ZINR01-8B1-(1)": {
+    "ad": "8B1 ZINCI BAKLASI",
+    "sprite": "-68px -742px",
+    "row": 20,
+    "col": 1,
+    "spriteId": "parca_20_01"
+  },
+  "ZINR01-16B1-01": {
+    "ad": "16B1 ZINCIR BAKLASI-1",
+    "sprite": "-137px -742px",
+    "row": 20,
+    "col": 2,
+    "spriteId": "parca_20_02"
+  },
+  "ZINR01-16B1-02": {
+    "ad": "16B1 ZINCIR BAKLASI-2",
+    "sprite": "-205px -742px",
+    "row": 20,
+    "col": 3,
+    "spriteId": "parca_20_03"
+  },
+  "ZINR01-8B1-01": {
+    "ad": "8B1 ZINCIR YANAGI",
+    "sprite": "-273px -742px",
+    "row": 20,
+    "col": 4,
+    "spriteId": "parca_20_04"
+  },
+  "ZIN01-16B1-01": {
+    "ad": "16B1 ZINCIR BAKLASI SİYAH",
+    "sprite": "-341px -742px",
+    "row": 20,
+    "col": 5,
+    "spriteId": "parca_20_05"
+  },
+  "ZIN01-20B1-01": {
+    "ad": "20B-1 ZINCIR BAKLASI SIYAH",
+    "sprite": "-410px -742px",
+    "row": 20,
+    "col": 6,
+    "spriteId": "parca_20_06"
+  },
+  "SOM06-M8-01": {
+    "ad": "SOMUN DIN 6923 M8 AKB FLANSLI",
+    "sprite": "-478px -742px",
+    "row": 20,
+    "col": 7,
+    "spriteId": "parca_20_07"
+  },
+  "SOM06-M6-01": {
+    "ad": "SOMUN DIN 6923 M6 AKB FLANSLI",
+    "sprite": "-546px -742px",
+    "row": 20,
+    "col": 8,
+    "spriteId": "parca_20_08"
+  },
+  "SOM05-M6-01": {
+    "ad": "DIN 1587 M6 AKB KOR SOMUN",
+    "sprite": "-614px -742px",
+    "row": 20,
+    "col": 9,
+    "spriteId": "parca_20_09"
+  },
+  "SOM04-M10-01": {
+    "ad": "DIN 6926 M10 FIBERLI FLANSLI SOMUN",
+    "sprite": "-683px -742px",
+    "row": 20,
+    "col": 10,
+    "spriteId": "parca_20_10"
+  },
+  "SOM05-M5-01": {
+    "ad": "DIN 1587 M5 AKB KOR SOMUN",
+    "sprite": "-751px -742px",
+    "row": 20,
+    "col": 11,
+    "spriteId": "parca_20_11"
+  },
+  "SOM03-M8-01": {
+    "ad": "DIN 985 M8 FIBERLI SOMUN",
+    "sprite": "-819px -742px",
+    "row": 20,
+    "col": 12,
+    "spriteId": "parca_20_12"
+  },
+  "SOM02-M24-01": {
+    "ad": "DIN 934 M24 AKB SOMUN",
+    "sprite": "-887px -742px",
+    "row": 20,
+    "col": 13,
+    "spriteId": "parca_20_13"
+  },
+  "SOM02-M18-01": {
+    "ad": "DIN 934 M18 AKB SOMUN",
+    "sprite": "-956px -742px",
+    "row": 20,
+    "col": 14,
+    "spriteId": "parca_20_14"
+  },
+  "SOM02-M14-01": {
+    "ad": "DIN 934 M14 AKB SOMUN",
+    "sprite": "-0px -780px",
+    "row": 21,
+    "col": 0,
+    "spriteId": "parca_21_00"
+  },
+  "SOM02-M20-01": {
+    "ad": "DIN 934 M20 AKB SOMUN",
+    "sprite": "-68px -780px",
+    "row": 21,
+    "col": 1,
+    "spriteId": "parca_21_01"
+  },
+  "SOM02-M10-01": {
+    "ad": "DIN 934 M10 AKB SOMUN",
+    "sprite": "-137px -780px",
+    "row": 21,
+    "col": 2,
+    "spriteId": "parca_21_02"
+  },
+  "SOM02-M16-01": {
+    "ad": "DIN 934 M16 AKB SOMUN",
+    "sprite": "-205px -780px",
+    "row": 21,
+    "col": 3,
+    "spriteId": "parca_21_03"
+  },
+  "SOM02-M4-01": {
+    "ad": "SOMUN DIN 934 M4 AKB",
+    "sprite": "-273px -780px",
+    "row": 21,
+    "col": 4,
+    "spriteId": "parca_21_04"
+  },
+  "SOM02-M6-01": {
+    "ad": "SOMUN DIN 934 M6 AKB",
+    "sprite": "-341px -780px",
+    "row": 21,
+    "col": 5,
+    "spriteId": "parca_21_05"
+  },
+  "SOM01-M16-01": {
+    "ad": "DIN 936 M16 AKB KONTRA SOMUN",
+    "sprite": "-410px -780px",
+    "row": 21,
+    "col": 6,
+    "spriteId": "parca_21_06"
+  },
+  "SOM01-M6-01": {
+    "ad": "SOMUN DIN 936 M6 AKB KONTRA",
+    "sprite": "-478px -780px",
+    "row": 21,
+    "col": 7,
+    "spriteId": "parca_21_07"
+  },
+  "SOM01-M12-01": {
+    "ad": "DIN 936 M12 AKB KONTRA SOMUN",
+    "sprite": "-546px -780px",
+    "row": 21,
+    "col": 8,
+    "spriteId": "parca_21_08"
+  },
+  "SOM01-M10-01": {
+    "ad": "SOMUN DIN 936 M10 AKB KONTRA",
+    "sprite": "-614px -780px",
+    "row": 21,
+    "col": 9,
+    "spriteId": "parca_21_09"
+  },
+  "SOM01-M14-01": {
+    "ad": "SOMUN DIN 936 M14 AKB KONTRA",
+    "sprite": "-683px -780px",
+    "row": 21,
+    "col": 10,
+    "spriteId": "parca_21_10"
+  },
+  "SOM01-M8-01": {
+    "ad": "SOMUN DIN 936 M8 AKB KONTRA",
+    "sprite": "-751px -780px",
+    "row": 21,
+    "col": 11,
+    "spriteId": "parca_21_11"
+  },
+  "SOK01-PIN10-01": {
+    "ad": "10 PIN DUVAR BAGLANTILI SOKET",
+    "sprite": "-819px -780px",
+    "row": 21,
+    "col": 12,
+    "spriteId": "parca_21_12"
+  },
+  "SOM01-M4-01": {
+    "ad": "DIN 936 M4 AKB KONTRA SOMUN",
+    "sprite": "-887px -780px",
+    "row": 21,
+    "col": 13,
+    "spriteId": "parca_21_13"
+  },
+  "SEG02-48": {
+    "ad": "IC SEGMAN Ø48 DIN 472",
+    "sprite": "-956px -780px",
+    "row": 21,
+    "col": 14,
+    "spriteId": "parca_21_14"
+  },
+  "SEG01-25": {
+    "ad": "DIS SEGMAN Ø25 DIN 471",
+    "sprite": "-0px -817px",
+    "row": 22,
+    "col": 0,
+    "spriteId": "parca_22_00"
+  },
+  "FILTE_SERVTEXX-WL50-1000-50M": {
+    "ad": "SERVTEXX-WL50-1000-50M",
+    "sprite": "-68px -817px",
+    "row": 22,
+    "col": 1,
+    "spriteId": "parca_22_01"
+  },
+  "FILTE_SERVTEXX-WL50-700-50M": {
+    "ad": "SERVTEXX-WL50-700-50M",
+    "sprite": "-137px -817px",
+    "row": 22,
+    "col": 2,
+    "spriteId": "parca_22_02"
+  },
+  "DIR01-G3.4XG3.4": {
+    "ad": "DOKUM KUYRUKLU DIRSEK G3.4XG3.4",
+    "sprite": "-205px -817px",
+    "row": 22,
+    "col": 3,
+    "spriteId": "parca_22_03"
+  },
+  "DIR02-G1.2": {
+    "ad": "DIRSEK DOKUM KUYRUKLU G1.2 ERKEK DISI CIKIS",
+    "sprite": "-273px -817px",
+    "row": 22,
+    "col": 4,
+    "spriteId": "parca_22_04"
+  },
+  "DIR01-G2": {
+    "ad": "DIRSEK DOKUM KUYRUKLU G2",
+    "sprite": "-341px -817px",
+    "row": 22,
+    "col": 5,
+    "spriteId": "parca_22_05"
+  },
+  "DIR01-G1.1-4": {
+    "ad": "DOKUM KUYRUKLU DIRSEK 1-1/4''",
+    "sprite": "-410px -817px",
+    "row": 22,
+    "col": 6,
+    "spriteId": "parca_22_06"
+  },
+  "DANGOZ01-M10": {
+    "ad": "RULMAN MAFSAL KAFA M10 DANA GOZU",
+    "sprite": "-478px -817px",
+    "row": 22,
+    "col": 7,
+    "spriteId": "parca_22_07"
+  },
+  "MIK01-290X150X3-01": {
+    "ad": "391X275X3 MM CHIPZERO YENI GOZETLEME MIKASI",
+    "sprite": "-546px -817px",
+    "row": 22,
+    "col": 8,
+    "spriteId": "parca_22_08"
+  },
+  "POM01-MIKSAN-EP_153_350": {
+    "ad": "MIKSAN EP 153-350 POMPA",
+    "sprite": "-614px -817px",
+    "row": 22,
+    "col": 9,
+    "spriteId": "parca_22_09"
+  },
+  "POM01-MIKSAN-EP_253_370": {
+    "ad": "MIKSAN POMPA EP 253-370",
+    "sprite": "-683px -817px",
+    "row": 22,
+    "col": 10,
+    "spriteId": "parca_22_10"
+  },
+  "POM_MTS20x70x5.5kW": {
+    "ad": "GRUNFOS MTS 20/70 x 5.5 kW",
+    "sprite": "-751px -817px",
+    "row": 22,
+    "col": 11,
+    "spriteId": "parca_22_11"
+  },
+  "MOT04-S.MOTION-30W-DC": {
+    "ad": "SUNMOTION 30W 1800RPM DC24V MOTOR",
+    "sprite": "-819px -817px",
+    "row": 22,
+    "col": 12,
+    "spriteId": "parca_22_12"
+  },
+  "POM01-MIKSAN-HCB-10": {
+    "ad": "MIKSAN HCB-10",
+    "sprite": "-887px -817px",
+    "row": 22,
+    "col": 13,
+    "spriteId": "parca_22_13"
+  },
+  "MOT01-FINEX-SDR40-0,25KW-9DD": {
+    "ad": "FINEX MARKA SDR40 GOVDE 0.25KW 9 DD MIL GIRISLI MOTORLU REDIKTOR",
+    "sprite": "-956px -817px",
+    "row": 22,
+    "col": 14,
+    "spriteId": "parca_22_14"
+  },
+  "MOT01-FINEX-SDR50-0.25KW-9DD": {
+    "ad": "FINEX MARKA SDR50 GOVDE 0.25KW 9 DD MIL GIRISLI MOTORLU REDIKTOR",
+    "sprite": "-0px -854px",
+    "row": 23,
+    "col": 0,
+    "spriteId": "parca_23_00"
+  },
+  "POM01-MIKSAN-EP_152_240": {
+    "ad": "MIKSAN POMPA EP 152-240",
+    "sprite": "-68px -854px",
+    "row": 23,
+    "col": 1,
+    "spriteId": "parca_23_01"
+  },
+  "POM01-MIKSAN-HCA-05": {
+    "ad": "MIKSAN POMPA HCA 05",
+    "sprite": "-137px -854px",
+    "row": 23,
+    "col": 2,
+    "spriteId": "parca_23_02"
+  },
+  "POM01-MIKSAN-POM_HCA-05": {
+    "ad": "MIKSAN POMPA HCA 05",
+    "sprite": "-205px -854px",
+    "row": 23,
+    "col": 3,
+    "spriteId": "parca_23_03"
+  },
+  "MOT01-YILMAZ-KR273-1.5KW-25DD": {
+    "ad": "YILMAZ MARKA KR273 80 GOVDE 0.75 KW 21DD MIL GIRISLI FRENLI MOTORLU REDUKTOR",
+    "sprite": "-273px -854px",
+    "row": 23,
+    "col": 4,
+    "spriteId": "parca_23_04"
+  },
+  "RFTR01-TKS50X50": {
+    "ad": "LEUZE MARKA TKS50X50 REFLEKTOR",
+    "sprite": "-341px -854px",
+    "row": 23,
+    "col": 5,
+    "spriteId": "parca_23_05"
+  },
+  "PAB01-M12X90-01": {
+    "ad": "PABUC LEVEL MARKA-EMS 80 1290 KODLU SAC",
+    "sprite": "-410px -854px",
+    "row": 23,
+    "col": 6,
+    "spriteId": "parca_23_06"
+  },
+  "CIV01-M6X16-01": {
+    "ad": "CIVATA DIN 933 M6X16 ALTIKOSEBASLI TAM PASO 8.8 KALITE GALVANIZLI",
+    "sprite": "-478px -854px",
+    "row": 23,
+    "col": 7,
+    "spriteId": "parca_23_07"
+  },
+  "SOM11-M12-01": {
+    "ad": "DIN 929 AKB BASLI M12 KAYNAK SOMUNU",
+    "sprite": "-546px -854px",
+    "row": 23,
+    "col": 8,
+    "spriteId": "parca_23_08"
+  },
+  "SOM10-M6-02": {
+    "ad": "M6 ALTIKOSE BASLI SIFIR YAKA SOMUNLU PERCIN",
+    "sprite": "-614px -854px",
+    "row": 23,
+    "col": 9,
+    "spriteId": "parca_23_09"
+  },
+  "SEN01-SICK-RE13-SAC": {
+    "ad": "SENR01-SICK-RE13-SAC",
+    "sprite": "-683px -854px",
+    "row": 23,
+    "col": 10,
+    "spriteId": "parca_23_10"
+  },
+  "IC-FLT-Ø32X285": {
+    "ad": "FILTRE IC ELEMAN Ø32X285 (FILTREC-D137G10A)",
+    "sprite": "-751px -854px",
+    "row": 23,
+    "col": 11,
+    "spriteId": "parca_23_11"
+  },
+  "GIJ02-M24X200-01": {
+    "ad": "M24 GALVANIZLI GIJON-ISLEMLI",
+    "sprite": "-819px -854px",
+    "row": 23,
+    "col": 12,
+    "spriteId": "parca_23_12"
+  },
+  "GIJ01-M16X150-01": {
+    "ad": "M16X100 GALVANIZLI GIJON",
+    "sprite": "-887px -854px",
+    "row": 23,
+    "col": 13,
+    "spriteId": "parca_23_13"
+  },
+  "CIV01-M8X50-02": {
+    "ad": "DIN 933 M8x50 ALTIKOSEBASLI TAM PASO 8.8 KALITE SIYAH CIVATA",
+    "sprite": "-956px -854px",
+    "row": 23,
+    "col": 14,
+    "spriteId": "parca_23_14"
+  },
+  "MOT01-YILMAZ-MR103-0.37KW-57DD": {
+    "ad": "YILMAZ MARKA MR103 0,37KW 57 DD MIL CIKISLI MOTORLU REDUKTOR",
+    "sprite": "-0px -891px",
+    "row": 24,
+    "col": 0,
+    "spriteId": "parca_24_00"
+  },
+  "DIS01-08B2-15Z-Ø25": {
+    "ad": "ZINCIR DISLI 08B2-15Z Ø25 GOBEK-OZEL DISLI",
+    "sprite": "-68px -891px",
+    "row": 24,
+    "col": 1,
+    "spriteId": "parca_24_01"
+  },
+  "HORAK01-G1.2-12": {
+    "ad": "1/2' X Ø12 PIRINC HORTUM RAKORU",
+    "sprite": "-137px -891px",
+    "row": 24,
+    "col": 2,
+    "spriteId": "parca_24_02"
+  },
+  "GIJ01-M16X300-01": {
+    "ad": "M16X300 GALVANIZLI GIJON",
+    "sprite": "-205px -891px",
+    "row": 24,
+    "col": 3,
+    "spriteId": "parca_24_03"
+  },
+  "CIV03-M8X40-01": {
+    "ad": "DIN 912 M8X40 IMBUS TAM PASO 8.8 KALITE GALVANIZLI CIVATA",
+    "sprite": "-273px -891px",
+    "row": 24,
+    "col": 4,
+    "spriteId": "parca_24_04"
+  },
+  "GRSR01-M6X45-01": {
+    "ad": "M6 45° GRESORLUK",
+    "sprite": "-341px -891px",
+    "row": 24,
+    "col": 5,
+    "spriteId": "parca_24_05"
+  },
+  "BRC01-G253036-01": {
+    "ad": "GRAFITLI SAPKALI BRONZ BURC-URUN KODU G253036",
+    "sprite": "-410px -891px",
+    "row": 24,
+    "col": 6,
+    "spriteId": "parca_24_06"
+  },
+  "SEN01-DW-AS-633-M18-0021": {
+    "ad": "CONTRINEX MARKA DW-AS-633-M18 URUN KODLU ENDUKTIF SENSOR",
+    "sprite": "-478px -891px",
+    "row": 24,
+    "col": 7,
+    "spriteId": "parca_24_07"
+  },
+  "RUL01-CSKPP35-01": {
+    "ad": "RULMAN CSK 35 PP KOLBEN TEK YONLU KAMALI",
+    "sprite": "-546px -891px",
+    "row": 24,
+    "col": 8,
+    "spriteId": "parca_24_08"
+  },
+  "DIS01-16B1-14Z-35": {
+    "ad": "ZINCIR DISLI 16B1 14 DIS-35 GOBEK",
+    "sprite": "-614px -891px",
+    "row": 24,
+    "col": 9,
+    "spriteId": "parca_24_09"
+  },
+  "DIS01-16B1-11Z-35": {
+    "ad": "ZINCIR DISLI 16B1 11 DIS-35 GOBEK",
+    "sprite": "-683px -891px",
+    "row": 24,
+    "col": 10,
+    "spriteId": "parca_24_10"
+  },
+  "SEN01-LEUZE-SR5": {
+    "ad": "SENR01-LEUZE-SR5",
+    "sprite": "-751px -891px",
+    "row": 24,
+    "col": 11,
+    "spriteId": "parca_24_11"
+  },
+  "SEN01-SICK-WTB9L-332461": {
+    "ad": "SENSOR SICK-WTB9L-332461",
+    "sprite": "-819px -891px",
+    "row": 24,
+    "col": 12,
+    "spriteId": "parca_24_12"
+  },
+  "POM_MTR 10-10-10-4kW": {
+    "ad": "GRUNDFOS POMPA MTR 10-10/10 4 kW",
+    "sprite": "-887px -891px",
+    "row": 24,
+    "col": 13,
+    "spriteId": "parca_24_13"
+  },
+  "POM_MTR 03-36-36-W-3-3kW TBP_6": {
+    "ad": "GRUNDFOS POMPA MTR03-36-36-W-3-3kW TBP_6",
+    "sprite": "-956px -891px",
+    "row": 24,
+    "col": 14,
+    "spriteId": "parca_24_14"
+  }
+};
+
+    const STORAGE_KEY = "netsis_depo_dusumler_v2";
+    const STORAGE_PROJE_KEY = "netsis_depo_proje_kodu_v1";
+
+    const selectEl = document.getElementById("stokSec");
+    const projeEl = document.getElementById("projeKodu");
+
+    const TUM_KODLAR = Object.keys(STOK_VERISI);
+    const aramaEl = document.getElementById("stokAra");
+    const aramaTemizleEl = document.getElementById("stokAraTemizle");
+    const aramaBilgiEl = document.getElementById("stokAraBilgi");
+
+    function secenekleriDoldur(filtre = "") {
+      const q = (filtre || "").trim().toLocaleLowerCase("tr");
+      const seciliKod = selectEl.value;
+      selectEl.innerHTML = "";
+
+      const eslesenler = TUM_KODLAR.filter(k => {
+        if (!q) return true;
+        const ad = (STOK_VERISI[k].ad || "").toLocaleLowerCase("tr");
+        return k.toLocaleLowerCase("tr").includes(q) || ad.includes(q);
+      });
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = q
+        ? (eslesenler.length > 0 ? `— ${eslesenler.length} sonuç bulundu —` : "— Sonuç bulunamadı —")
+        : "— Stok Seçin (Test) —";
+      selectEl.appendChild(placeholder);
+
+      eslesenler.forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = k + " — " + STOK_VERISI[k].ad;
+        selectEl.appendChild(opt);
+      });
+
+      aramaTemizleEl.classList.toggle("visible", q.length > 0);
+      aramaBilgiEl.textContent = q
+        ? `${eslesenler.length} / ${TUM_KODLAR.length} kayıt gösteriliyor`
+        : `Toplam ${TUM_KODLAR.length} kayıt`;
+
+      if (eslesenler.includes(seciliKod)) {
+        selectEl.value = seciliKod;
+      } else if (q && eslesenler.length === 1) {
+        kodSecildi(eslesenler[0]);
+      }
+    }
+
+    function stokAraDegisti() {
+      secenekleriDoldur(aramaEl.value);
+    }
+
+    function aramaTemizle() {
+      aramaEl.value = "";
+      secenekleriDoldur("");
+      aramaEl.focus();
+    }
+
+    secenekleriDoldur("");
+
+    function dosyaAdiTemizle(val) {
+      const cleaned = (val || "")
+        .trim()
+        .replace(/[^a-zA-Z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+      return cleaned || "PROJE_KODU";
+    }
+
+    function csvDosyaAdiGetir() {
+      const gun = new Date().toISOString().slice(0, 10);
+      const projeSlug = dosyaAdiTemizle(projeEl.value);
+      return `netsis_stok_dusum_${projeSlug}_${gun}.csv`;
+    }
+
+    function projeKoduDegisti() {
+      localStorage.setItem(STORAGE_PROJE_KEY, projeEl.value);
+      document.getElementById("csvOnizleme").textContent = csvDosyaAdiGetir();
+    }
+
+    function aktifKoduGetir() {
+      const p = new URLSearchParams(location.search).get("kod");
+      if (p && STOK_VERISI[p]) return p;
+      return Object.keys(STOK_VERISI)[0];
+    }
+
+    function kodSecildi(kod) {
+      if (!kod) return;
+      const url = new URL(location.href);
+      url.searchParams.set("kod", kod);
+      history.replaceState(null, "", url);
+      kartiCiz(kod);
+    }
+
+    function kartiCiz(kod) {
+      const kayit = STOK_VERISI[kod];
+      const kartEl = document.getElementById("kart");
+      selectEl.value = kod;
+
+      if (!kayit) {
+        kartEl.innerHTML = `<div class="empty">Kayıt bulunamadı: <b>${kod}</b></div>`;
+        return;
+      }
+
+      const gorselHtml = kayit.sprite
+        ? `<div class="sprite-parca" style="background-position: ${kayit.sprite};" title="${kayit.ad}" aria-label="${kayit.ad}"></div>`
+        : `<div class="empty">Bu stok kodu için görsel eklenmemiş.</div>`;
+
+      kartEl.innerHTML = `
+        <div class="img-wrap">
+          ${gorselHtml}
+        </div>
+        <div class="badge">Stok Kodu: ${kod}</div>
+        <div class="stok-ad">${kayit.ad}</div>
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="miktar">Düşülen Adet</label>
+            <input type="number" id="miktar" min="1" step="any" value="1" inputmode="decimal">
+          </div>
+          <div class="form-group" style="flex: 1.4;">
+            <label for="not">Not / Depo (İsteğe bağlı)</label>
+            <input type="text" id="not" placeholder="Örn: Montaj Hattı">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="dusumEkle('${kod}')">Listeye Ekle (Stoktan Düş)</button>
+        <div class="msg" id="durumMsg"></div>
+      `;
+    }
+
+    function kayitlariGetir() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function kayitlariKaydet(liste) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(liste));
+    }
+
+    function simdiTarih() {
+      const simdi = new Date();
+      return simdi.toLocaleDateString("tr-TR") + " " + simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function mesajGoster(text) {
+      const msg = document.getElementById("durumMsg");
+      if (!msg) return;
+      msg.className = "msg ok";
+      msg.textContent = text;
+      setTimeout(() => { msg.style.display = "none"; }, 2500);
+    }
+
+    function dusumEkle(kod) {
+      const miktarEl = document.getElementById("miktar");
+      const notEl = document.getElementById("not");
+      const miktar = parseFloat(miktarEl.value);
+      if (!miktar || miktar <= 0) {
+        alert("Geçerli bir adet girin.");
+        return;
+      }
+
+      const projeKodu = (projeEl.value || "").trim();
+      const notTemiz = (notEl.value || "").trim();
+      const liste = kayitlariGetir();
+      const mevcutIndex = liste.findIndex(
+        r => r.stok_kodu === kod &&
+             (r.not || "").trim().toLowerCase() === notTemiz.toLowerCase() &&
+             (r.proje_kodu || "").trim().toLowerCase() === projeKodu.toLowerCase()
+      );
+
+      if (mevcutIndex !== -1) {
+        liste[mevcutIndex].miktar = Number((liste[mevcutIndex].miktar + miktar).toFixed(4));
+        liste[mevcutIndex].tarih = simdiTarih();
+        const guncel = liste.splice(mevcutIndex, 1)[0];
+        liste.unshift(guncel);
+        mesajGoster(`${kod} satırında adet ${guncel.miktar} olarak güncellendi.`);
+      } else {
+        liste.unshift({
+          id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          tarih: simdiTarih(),
+          proje_kodu: projeKodu,
+          stok_kodu: kod,
+          stok_adi: STOK_VERISI[kod].ad,
+          miktar,
+          not: notTemiz
+        });
+        mesajGoster(`${miktar} adet ${kod} listeye eklendi.`);
+      }
+
+      kayitlariKaydet(liste);
+      miktarEl.value = 1;
+      notEl.value = "";
+      tabloyuCiz();
+    }
+
+    function adetDegistir(id, delta) {
+      const liste = kayitlariGetir();
+      const idx = liste.findIndex(r => r.id === id);
+      if (idx === -1) return;
+
+      const yeniAdet = Number((liste[idx].miktar + delta).toFixed(4));
+      if (yeniAdet <= 0) {
+        liste.splice(idx, 1);
+      } else {
+        liste[idx].miktar = yeniAdet;
+        liste[idx].tarih = simdiTarih();
+      }
+      kayitlariKaydet(liste);
+      tabloyuCiz();
+    }
+
+    function satirSil(id) {
+      const liste = kayitlariGetir().filter(r => r.id !== id);
+      kayitlariKaydet(liste);
+      tabloyuCiz();
+    }
+
+    function tabloyuCiz() {
+      const liste = kayitlariGetir();
+      document.getElementById("kayitSayisi").textContent = liste.length + " kayıt";
+      const alan = document.getElementById("tabloAlani");
+
+      if (liste.length === 0) {
+        alan.innerHTML = '<div class="empty">Henüz düşüm kaydı yok.</div>';
+        return;
+      }
+
+      const rows = liste.map(r => `
+        <tr>
+          <td>
+            <b>${r.stok_kodu}</b>
+            ${r.proje_kodu ? `<br><span style="color:#2563eb;font-weight:600">Proje: ${r.proje_kodu}</span>` : ""}
+            <br><span style="color:#64748b">${r.tarih}</span>
+          </td>
+          <td>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="adetDegistir('${r.id}', -1)" title="Adet azalt">−</button>
+              <span class="qty-val">${r.miktar}</span>
+              <button class="qty-btn" onclick="adetDegistir('${r.id}', 1)" title="Adet artır">+</button>
+            </div>
+          </td>
+          <td>${r.not || "-"}</td>
+          <td><button class="del-btn" onclick="satirSil('${r.id}')">Sil</button></td>
+        </tr>
+      `).join("");
+
+      alan.innerHTML = `
+        <table>
+          <thead><tr><th>Stok / Proje / Tarih</th><th>Adet</th><th>Not</th><th></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function csvIndir() {
+      const liste = kayitlariGetir();
+      if (liste.length === 0) {
+        alert("İndirilecek kayıt yok.");
+        return;
+      }
+      const aktifProje = (projeEl.value || "").trim();
+      const baslik = "Tarih;Proje Kodu;Stok Kodu;Stok Adi;Miktar;Not";
+      const satirlarTemiz = liste.map(r => {
+        const pk = (r.proje_kodu || aktifProje || "").replace(/"/g, '""');
+        return `"${r.tarih}";"${pk}";"${r.stok_kodu}";"${r.stok_adi.replace(/"/g, '""')}";${r.miktar};"${(r.not || "").replace(/"/g, '""')}"`;
+      });
+      const csv = "\uFEFF" + [baslik, ...satirlarTemiz].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = csvDosyaAdiGetir();
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function listeyiTemizle() {
+      if (confirm("Listedeki tüm bekleyen düşüm kayıtları silinsin mi?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        tabloyuCiz();
+      }
+    }
+
+    projeEl.value = localStorage.getItem(STORAGE_PROJE_KEY) || "";
+    document.getElementById("csvOnizleme").textContent = csvDosyaAdiGetir();
+    kartiCiz(aktifKoduGetir());
+    tabloyuCiz();
+  </script>
+</body>
+</html>
